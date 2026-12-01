@@ -87,6 +87,10 @@ https://blog.ja.playstation.com/2025/10/10/20251010-genshin/
 Googleサイト名仕様：https://developers.google.com/search/docs/appearance/site-names?hl=ja
 ちるたいむ公式との相互紹介関係を維持する。外部リポジトリの実装仕様は対象外。
 
+8.0 1140版の検証状態
+PC 1440px、タブレット768px、スマートフォン幅375px/320pxの4幅×3ページ=計12表示を、HTML/CSS/JSをブラウザ内へ読み込んで確認。横はみ出し0、ページ内JavaScriptエラー0。新しい見出し・SEO説明・Bot紹介の整合を確認。規約HTML/TXT、CSS、JavaScript、全画像（新旧とも）は前版とバイト一致し未変更。GitHub上の変更ファイル10件は作業ファイルとGit blob SHAが完全一致。一般公開ページの直接HTTP取得は使用環境の制限で行えず、GitHub Pagesのビルド・デプロイ成功とGitHubソース照合によって公開更新を確認した。スマートフォン実機試験ではない。
+本体の公開コミット：Tea c34df34b90bbe84e950e49114613116b9aff4c20、Bot d35e8a3e0dea086ff714d04e2506e84d4c6c829e。Pages両件の成功はGitHub Actionsで確認。変更ZIPはTea6ファイル・Bot4ファイル、完全引継ぎZIPはTea22ファイル・Bot20ファイル（元階層のまま）。
+
 8. 1120版の検証状態
 新作2枚・配信用WebP・生成プロンプト・本体の実装照合とプレビューQAは完了。HTML/CSSのヒーロー構造・寸法・不透明度・レスポンシブ切替・代替文・新作参照、全3ページの共有画像とquery1120を4資料へ反映した。
 PC viewport1363×936ではclient1348=scroll1348、ヒーロー1348×758.640625。文章はx94/y258.796875、348×411.046875で、顔へ重ならないことを目視確認。375px iframeではclient360・画像360×202.59375、320pxはclient305・305×171.640625、768pxはclient753・753×423.78125。いずれもclientWidth=scrollWidthで全景を確認した。

@@ -67,6 +67,11 @@ https://blog.ja.playstation.com/2025/10/10/20251010-genshin/
 サイト上の公式案内：https://genshin.hoyoverse.com/miliastra_wonderland/
 Googleサイト名仕様：https://developers.google.com/search/docs/appearance/site-names?hl=ja
 
+【1140版の確認状態・成果物】
+PC 1440px、タブレット768px、スマートフォン幅375px/320pxの4幅×3ページ=計12表示を、HTML/CSS/JSをブラウザ内へ読み込んで確認。横はみ出し0、ページ内JavaScriptエラー0。新しい見出し・SEO説明・Bot紹介の整合を確認。規約HTML/TXT、CSS、JavaScript、全画像（新旧とも）は前版とバイト一致し未変更。GitHub上の変更ファイル10件は作業ファイルとGit blob SHAが完全一致。一般公開ページの直接HTTP取得は使用環境の制限で行えず、GitHub Pagesのビルド・デプロイ成功とGitHubソース照合によって公開更新を確認した。スマートフォン実機試験ではない。
+公開コミット：お茶会 c34df34b90bbe84e950e49114613116b9aff4c20。Bot側 d35e8a3e0dea086ff714d04e2506e84d4c6c829e。Pages: https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46563875175 / https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46563381550 は双方成功。
+変更ZIPは現行の6件（HTML2件・4資料）、完全引継ぎZIPは未変更ファイルを含む22件。以前の0821を含むZIPのファイル名を維持し、バージョンは内部のV26.12.01.1140を正とします。Bot側の変更ZIPはHTML1件・3資料、完全引継ぎZIPは全20件です。
+
 【1120版の確認状態】
 新作2枚・生成プロンプト・本体の実装照合とプレビューQAは完了しました。tea-loungeは1672×941でPNG2,632,526バイト／WebP262,898バイト、tea-storyは1254×1254でPNG2,893,242バイト／WebP312,968バイトです。既存本文・規約と旧画像4件を保持しています。
 PC viewport1363×936はclient1348=scroll1348、ヒーロー1348×758.640625。文章はx94/y258.796875、348×411.046875で顔と重ならないことを目視確認。375px iframeはclient360・画像360×202.59375、320pxはclient305・305×171.640625、768pxはclient753・753×423.78125。全てclientWidth=scrollWidthで全景を確認しています。

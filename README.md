@@ -85,6 +85,15 @@ PCのヒーローは最大1600px・1672:941の比率で、全景を `contain`、
 
 ## 検証と履歴
 
+### V26.12.01.1140 の確認
+
+PC 1440px、タブレット768px、スマートフォン幅375px/320pxの4幅×3ページ=計12表示を、HTML/CSS/JSをブラウザ内へ読み込んで確認。横はみ出し0、ページ内JavaScriptエラー0。新しい見出し・SEO説明・Bot紹介の整合を確認。規約HTML/TXT、CSS、JavaScript、全画像（新旧とも）は前版とバイト一致し未変更。GitHub上の変更ファイル10件は作業ファイルとGit blob SHAが完全一致。一般公開ページの直接HTTP取得は使用環境の制限で行えず、GitHub Pagesのビルド・デプロイ成功とGitHubソース照合によって公開更新を確認した。スマートフォン実機試験ではない。
+
+- 公開ソース：お茶会 `c34df34b90bbe84e950e49114613116b9aff4c20`、ちるたいむ `d35e8a3e0dea086ff714d04e2506e84d4c6c829e`。
+- [お茶会Pagesの実行結果](https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46563875175)、[ちるたいむPagesの実行結果](https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46563381550)：いずれも `completed / success`。
+- 1140版の変更ZIPは前版1120最終HEADから変更した6件（`index.html`、`features.html`、README/仕様/報告の4件）のみ。完全引継ぎZIPは未変更ファイルを含む全22件です。
+
+
 1120版の本体と資料を照合しました。PC（viewport1363×936）と375・320・768pxのiframeで新しいヒーロー全景と横はみ出しなしを確認し、PCでは文章が顔に重ならないことを目視確認しています。375pxでラウンジPNGの完全読込み・dialog・Escape・フォーカス復帰、PCで正方形の新挿絵と原PNGの拡大・閉じるボタン・フォーカス復帰、320pxでメニューから過ごし方へ移動後の閉鎖を確認しました。狭幅は実機試験ではありません。
 
 実装コミット `0bf86de7067e230e28bd94c0bd1f45e93f273523` の [Actions 46561689293](https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46561689293) は成功し、2026年12月1日11:31:45 JSTに公開完了。11:32:29.982439 JSTにHTML3・CSS・新作画像4・生成プロンプトの9件をHTTP 200／ローカルバイト完全一致で確認しました。公開ブラウザでもCSS1120、新WebP2枚の完全読込み、全景・左の2行見出し・下端フェード・横はみ出しなし、ヒーロー原PNGの拡大と閉鎖後のフォーカス復帰を確認済みです。静的レビューは相対参照82件・規約本文一致・旧画像4件のSHA保持・未使用CSSなしで、具体的な不具合はありませんでした。
