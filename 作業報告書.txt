@@ -74,7 +74,7 @@ assets/images/image(20261130-231340).webp
 イラストは紹介ページで見やすく表示し、拡大して見ることもできる設計です。スマートフォンでも人物や文字が見切れにくいように整えます。
 Google検索でページタイトルの上に表示されるサイト名の指定は、同じ1chigomilk.github.ioの各作品で共通の1chigoMilkです。このページのタイトルやコミュニティ名は、みんなでお茶会として示します。
 
-【検証状態：資料作成時点】
+【検証状態：公開確認と資料最終化】
 元リポジトリと初期コミット、README.mdの既存名：確認済み。
 ユーザー提供2画像のファイル名・寸法・形式・サイズ：確認済み。
 ユーザーによる活動拠点・参加方法・運営者の役割の指定：確認済み。
@@ -90,12 +90,15 @@ ChromeのPC表示（viewport 1363×936）：見た目、両WebPの復号と元�
 ・image(20261130-231331).png：c7d5bfdb09863b6139d852ca048e710240ea9e88fa2f8528fa3b87082cb5a1ad
 ・image(20261130-231340).png：38c39695c20fba7e978910df35147abbdacb031bd0395a0993806fb8ae229a58
 配信用画像：WebP2枚が元PNGと同じ寸法であることを確認済み。集合画像733,834バイト、2人の画像529,166バイト。通常表示のWebP指定、PNGへの代替指定、拡大時のPNG指定をソースで確認し、Chromeで両WebPの読込みと表示も確認した。
-GitHub mainへのソース反映：2026年12月1日08:39（日本時間）確認済み。実装コミット d72077be7eedcb25488b8dfacde3079ab0102c88 をmainへ反映し、公開Gitから取得したコミットと全14ファイルのローカル内容が一致することを確認。
-GitHub Pages公開：初回の有効化が未完了。GitHubのリポジトリ情報はhas_pages=false。GitHub連携ではPagesの初回管理設定を変更できず、設定用ブラウザは未ログインのため、GitHub認証と公開設定が残っている。サイト本体の実装・保存は完了している。
-公開配信と最終ソースの照合：Pages有効化前のため未実施。
+GitHub mainへのソース反映：2026年12月1日08:39（日本時間）に初回実装コミットd72077be7eedcb25488b8dfacde3079ab0102c88と全14ファイルの一致を確認。その後、公開対象となった実装コミットはf02c1a43cbce67afde06c07de1ec2ad6bee50ec6。
+GitHub Pages設定：UIでDeploy from a branch / main / /(root)を保存し、GitHub Pages source savedを確認。認証・初回有効化待ちの状態は解消済み。
+公開処理：Actions run 46545608639、head f02c1a43cbce67afde06c07de1ec2ad6bee50ec6がcompleted / success。デプロイ完了日時は2026年12月1日09:29:54（日本時間）。
+公開配信との照合：2026年12月1日09:30:45（日本時間）に、公開URL https://1chigomilk.github.io/TeaPartyDiscordServer/ と公開13ファイル（全14ソースのうち.nojekyllを除く）のHTTP 200、および公開対象ソースとのバイト完全一致を確認。
+公開ブラウザ：ページタイトル、共通site_name=1chigoMilk、canonical、両WebPの寸法と表示、横はみ出しなし、IDコピー成功、2人の原PNG1312×1199のdialog拡大、Escapeによる閉鎖、トップへの移動を確認。
+公開記録の対象：上記の配信確認は実装コミットf02c1a43cbce67afde06c07de1ec2ad6bee50ec6に対するもの。README.md、README.txt、仕様書.txt、作業報告書.txtの4資料は確認後に公開記録を統合して最終化している。以後の変更を確認する際は、GitHubの最新コミットと配信内容を照合する。
 Google検索での登録・サイト名表示：未確認。
 Search Console操作：未実施。
-公開の残り作業：1chigoMilkアカウントで対象リポジトリのSettings → Pagesを開き、Build and deploymentのSourceをDeploy from a branch、Branchをmain、フォルダを/(root)としてSaveする。Pagesの配信処理が完了したら、標準公開URLと画像・CSS・JavaScriptのHTTP配信を確認し、この欄へ結果を統合する。実施していない操作や確認できなかった表示を成功扱いにしない。
+今後の更新：変更内容と公開・検証の結果を対象コミットに対応させて記録する。Google検索表示は公開HTTPの成功とは別に確認する。
 
 【成果物と引継ぎ】
 変更ファイルZIPには、今回変更・追加した実ファイルを元階層で収める。完全引継ぎキットには未変更の既存関連ファイルも含め、元の階層と完全なソースを保持する。ルートのREADME.txtから再開できるようにする。
@@ -103,8 +106,11 @@ Search Console操作：未実施。
 
 【変更履歴】
 2026-12-01 V26.12.01.0821：ユーザー提供のイラストと確認済みの紹介内容に基づき、みんなでお茶会の公式紹介サイトを制作。共有サイト名を1chigoMilkへ合わせ、作品名と分離する。ローカルのPC・狭幅確認で参加見出しの改行を調整し、表示と操作を再確認。公開状態は現在の検証欄を参照。
+2026-12-01 09:30:45（日本時間）公開確認記録：内容版とファイル名を維持し、Pages設定保存、デプロイ成功、HTTP・バイト照合、公開ブラウザ確認を4資料へ統合。変更ファイルZIPと完全引継ぎキットには、この公開記録を含む資料を収録する。既存の成果物名を維持する。
 
 【参照】
 リポジトリ：https://github.com/1chigoMilk/TeaPartyDiscordServer
 標準のGitHub Pages公開URL：https://1chigomilk.github.io/TeaPartyDiscordServer/
+公開検証対象コミット：https://github.com/1chigoMilk/TeaPartyDiscordServer/commit/f02c1a43cbce67afde06c07de1ec2ad6bee50ec6
+公開処理：https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46545608639
 Googleのサイト名仕様：https://developers.google.com/search/docs/appearance/site-names?hl=ja

@@ -40,7 +40,9 @@ Discordと原神のアジアサーバー「星々の幻境」を活動拠点と�
 - `仕様書.txt`：内容、画面、操作、SEO、保守の仕様。
 - `作業報告書.txt`：原文依頼、素材、作業内容、検証・公開記録。
 
-GitHub Pagesは `main` ブランチのルート `/` を配信元にする構成です。独自の `.github/workflows/pages.yml` は追加せず、`.nojekyll` を含む静的ファイルを配信します。Pages設定・公開の完了状態は作業報告書へ記録します。
+GitHub Pagesの配信元は `Deploy from a branch / main / /(root)` に設定済みです。独自の `.github/workflows/pages.yml` は追加せず、`.nojekyll` を含む静的ファイルを配信します。
+
+実装コミット `f02c1a43cbce67afde06c07de1ec2ad6bee50ec6` の[Actions実行](https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46545608639)は成功し、2026年12月1日09:29:54（日本時間）にデプロイが完了しました。同日09:30:45に公開URLと13ファイル（`.nojekyll` を除く）のHTTP 200・バイト一致を確認し、公開ブラウザでも画像・IDコピー・画像拡大・ページ内移動を確認しています。この記録は上記コミットの配信結果です。4資料の公開記録はこの確認後に最終化しています。Google検索への反映は未確認、Search Console操作は未実施です。詳細は作業報告書を参照してください。
 
 ## 画像の扱い
 

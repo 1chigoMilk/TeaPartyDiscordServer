@@ -50,8 +50,10 @@ GitHub Pagesの配信元はmainブランチのルート/です。独自の.githu
 今後の版はV(西暦下二桁).(月二桁).(日二桁).(時分四桁)で記録する。既存ファイル名は維持し、内容版と変更履歴を更新する。
 
 【作業の確認先】
-今回の確認：Chrome PC表示1363×936で画像・ナビゲーション・集合絵の拡大とEscape・フォーカス復帰・IDコピー成功を確認済み。ローカルiframeの375px／320px幅では横はみ出し、メニュー、2人の画像拡大、参加見出しとID表示を確認済み。狭幅の実コンテンツ幅は通常スクロールバーにより360px／305pxです。JavaScript構文、git diff --check、独立静的レビューも完了しています。スマートフォン実機等とコピー失敗時の実操作は未試験です。main・Pages・公開HTTPの確認は未完了で、最終状態は作業報告書を参照してください。
+今回の確認：Chrome PC表示1363×936で画像・ナビゲーション・集合絵の拡大とEscape・フォーカス復帰・IDコピー成功を確認済み。ローカルiframeの375px／320px幅では横はみ出し、メニュー、2人の画像拡大、参加見出しとID表示を確認済み。狭幅の実コンテンツ幅は通常スクロールバーにより360px／305pxです。JavaScript構文、git diff --check、独立静的レビューも完了しています。スマートフォン実機等とコピー失敗時の実操作は未試験です。
+公開確認：Pages設定はDeploy from a branch / main / /(root)を保存済み。実装コミットf02c1a43cbce67afde06c07de1ec2ad6bee50ec6のActions run 46545608639はcompleted / successで、2026年12月1日09:29:54（日本時間）にデプロイ完了。同日09:30:45に公開URLと13ファイル（.nojekyllを除く）のHTTP 200と当該ソースとのバイト一致を確認しました。公開ブラウザでもメタ情報、画像表示、横はみ出しなし、IDコピー、2人のPNG拡大・Escape閉鎖・トップ戻りを確認済みです。
+この公開記録は上記実装コミットの検証結果です。4資料はその後に公開記録を追記して最終化しているため、文書更新後の配信確認とは区別してください。Google検索への反映は未確認、Search Consoleは未実施です。詳細な記録は作業報告書を参照してください。
 リポジトリ：https://github.com/1chigoMilk/TeaPartyDiscordServer
 標準の公開URL：https://1chigomilk.github.io/TeaPartyDiscordServer/
 Googleのサイト名仕様：https://developers.google.com/search/docs/appearance/site-names?hl=ja
-公開の成功、配信内容、画像・操作・画面の検証は作業報告書へ記録する。Google検索結果への反映は別に確認する。
+今後の公開更新でも、対象コミット・配信内容・操作の確認結果を作業報告書へ記録する。Google検索結果への反映は別に確認する。
