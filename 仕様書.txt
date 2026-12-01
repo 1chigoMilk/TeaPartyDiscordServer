@@ -1,121 +1,91 @@
 みんなでお茶会 公式サイト 仕様書
-内容版：V26.12.01.1140
-内容更新日：2026年12月1日（日本時間）
+内容版：V26.12.01.1317
+対象：1chigoMilk/TeaPartyDiscordServer / main
+公開URL：https://1chigomilk.github.io/TeaPartyDiscordServer/
 
-1. 目的と情報の扱い
-原神の「星々の幻境」とDiscordに集まるコミュニティ「みんなでお茶会」の活動・雰囲気・参加方法を紹介する。特定のゲームやステージに特化したサーバーではなく、「みんなで楽しく過ごす」を中心に、幻境・ほかのゲーム・雑談・ちるたいむを交えた遊びの実例を紹介する。キネティックキックは幻境ステージの例としてのみ扱い、見出しや検索説明で主題化しない。
-「星々の幻境」は原神のゲーム内コンテンツであり、Asiaはプレイ地域。Asia表記はホームの幻境補足1か所にまとめ、UIDやフッターへ重複させない。
-活動やBotの利用例は現在の指定と本人の過去発言に基づく。交流の基本はゲーム内テキストチャットかDiscordで、パブリックチャットとゲーム内VCは原則使わない。最新の訂正を古い発言・原稿に優先する。最強、チーム順位、他サーバーの挑戦者、会員数、未確認の活動時刻・ゲーム名を追加しない。イラストから人物の役割や実際の会員数を推定しない。
+1. 目的
+原神「星々の幻境」とDiscordを活動拠点とする招待制コミュニティの紹介。みんなで楽しく過ごすことが主題。会員数・順位・他ゲーム名など確認できない事実は掲載しない。12人のイラストはイメージであり、実際の会員数・人物一覧・役職を保証しない。
 
-2. ページ構成
-全3ページと規約原文TXTで構成する。既存ファイル名を維持する。
+2. ページと導線
+index.html：12人の集合絵と実際のHTMLタイトル、短い紹介、#aboutと#joinへの導線、遊ぶ・話す・つくる、幻境の補足、ちるたいむの独自性、Discord環境、思いやり・規約、ロビー参加案内。
+features.html：#games（幻境とほかのゲーム、雑談。キネティックキックは本文に一例として1回のみ）、#chilltime（質問と回答の共有、メンバーをイメージした絵、即興小説と場面画像、遊びの心理テスト、公式サイトリンク）、#listening（聞き専・読み上げ）、#tools（Artifacter、TempVoice、Lofi Radio）。
+rules.html：全文13節・83箇条、既存各節のid、目次、原文TXTへのリンク。rules.txtは原文そのまま。
+3ページ共通：文字ブランド、デスクトップナビ、details/summaryのモバイルナビ、フッター、スキップリンク、現在ページのaria-current、メタデータ。
+参加は招待制。幻境ロビーでまず会う。鯖主アールグレイと管理人いちごみるくの両方の事前了承。管理人UID881381806、補足連絡先@1chigomilktasteは通常文字。招待URL・コピー処理・自動送信なし。
 
-2.1 index.html
-冒頭：文字ブランド、コミュニティ名、短い紹介、#aboutと#joinへの導線。PCでは新作ラウンジ絵の左の余白へ文章を置き、960px以下では全景と文章を縦に分ける。新作PNGの原画閲覧入口を残す。
-#about：星々の幻境（キネティックキックはステージの一例）、ゲーム内テキストチャットかDiscordでの交流、ほかのゲームやちるたいむとの遊びという3項目を掲載する。続く補足で、星々の幻境が原神内のUGCコンテンツで、ドールによるロビー交流や各種ステージを楽しめることを説明する。地域表記は「原神での活動地域：Asia」の1か所。公式案内https://genshin.hoyoverse.com/miliastra_wonderland/へリンクする。
-ちるたいむの区画：2人のイラストと、疑問の共有・メンバー像の画像・即興小説から場面画像を作る遊びを紹介し、features.html#chilltimeへ案内する。
-聞き専の区画：複数の読み上げBotで文字を音声にできることを紹介し、features.html#listeningへ案内する。
-#join：ロビーでの顔合わせ、招待条件、UID・補足の管理人連絡先・鯖主名を表示する。
+3. デザインと画像
+承認参考画像 references/E31A2345-2988-4614-B35F-9C7416E9A931.jpeg は原名・原バイトのまま引継ぎ専用で保持。新規描画は同じ12人が同一空間でくつろぐ構図。鈍茶の紫髪・白い帽子・黄フード、ちるたいむの銀青髪・丸眼鏡・青い瞳・星の意匠、いちごみるくの青い長髪・赤い瞳・黒白の衣装・花飾りを区別し、全員の顔を画面に収める。新作の画像ファイルに文字・ボタンを焼き込まない。
+新作PNG assets/images/tea-party-ensemble.png：1672×941、3,234,377 bytes。
+WebP assets/images/tea-party-ensemble.webp：1672×941、451,056 bytes、PillowでWebP品質87に変換。通常はpicture/sourceからWebP、対応しない環境ではPNG、拡大リンクはPNG。全3ページのOG/Twitter共有画像をPNGへ変更。
+既存のtea-story.png/.webpは挿絵として維持。旧集合画像・旧素材・制作記録も保持。
+承認済みティーカップのSVG・180×180PNGをfaviconとして指定し、apple-touch-iconも指定。ヘッダー左は文字のみ。フッターの小さなロゴは保持。
+背景#141621、本文#dedce5、見出し#f7f1eb、アクセント#dcc6ac。日本語明朝の見出しとシステムゴシック本文。過度なカード・光彩・装飾は避け、細い罫線、余白、写真と文章の対比を中心に設計。
+ヒーロー：最大幅1920px。画像を100%幅・原比率のcontainで表示し、タイトル・短文・リンクをHTML側で同じグリッド領域の下部に配置。画像下端に向かうグラデーションで文字を読みやすくし、人物の顔を暗い箱で覆わない。1000px以下で縦配置にし、負マージンで画像下端にタイトルを重ねる。全景表示を維持する。760px以下は記事の2列・3列を単列主体へ切り替える。480px以下は余白・文字サイズ・環境一覧・規約目次を調整。
 
-2.2 features.html
-画面上の名称は「お茶会の過ごし方」。ファイル名features.htmlは維持する。
-#games：幻境のロビーやステージを楽しむこと、ゲーム内テキストチャットかDiscordでの交流、ほかのゲームと雑談。キネティックキックはステージの一例として1回だけ紹介し、キネ専門のコミュニティと誤解されないようにする。パブリックチャット・ゲーム内VCを普段の交流方法として紹介しない。
-#chilltime：管理人いちごみるくが開発するちるたいむBotを、日々の会話や遊びの相手として紹介する。「疑問を聞いて皆で答えを読む」「メンバーをイメージしたキャラクター画像」「即興小説の場面を画像にする」の3項目と、遊びの心理テストを掲載する。心理テストを診断や評価として扱わない。詳細はhttps://1chigomilk.github.io/Ch1llTimeBotOfficialSite/へ案内する。
-#listening：読み上げBotを使い、聞き専のまま文字でDiscordのVCの会話へ参加できること。ゲーム内VCと混同しない。
-#tools：Artifacterの原神ビルド共有、TempVoiceの一時VC、Lofi RadioのBGM。実際の用途に沿って簡潔に示す。Bot自身の外観カスタム、未確認のコマンド・設定・料金は掲載しない。ArtifacterとTempVoiceの公式リンクを置き、Lofi Radioの同名サービスを推測して特定しない。
-末尾から参加案内と規約へ移動できる。
+4. 実装
+HTML5、CSS、JavaScript。静的GitHub Pages。外部ライブラリ、追加サーバー、AI API、アカウント登録、フォーム、スラッシュコマンド、Cookie、アクセス解析なし。共通JS assets/site.js の既存実装を保持。モバイルメニューはリンク選択またはEscapeで閉じる。画像はdialogを使用し、閉じる・Escapeで終了し元リンクにフォーカスを戻す。未対応時はPNGへの通常リンク。prefers-reduced-motionでsmoothスクロールを無効化。
 
-2.3 rules.html / rules.txt
-rules.txtはユーザー提供原文を保持する。rules.htmlは同意の説明と13節の本文をHTMLの見出し・段落・リストに整えて掲載する。原文冒頭・末尾の単独@everyoneを含む元の全文はTXTで保持する。
-13節は、はじめに／お茶会鯖とは？／招待条件／基本ルール／個人情報・DM・宣伝について／VC・ゲーム中のマナー／ネタバレについて／投稿内容・Botの利用について／トラブル対応について／違反時の対応／異議申し立て・相談／規約の変更について／最後に。
-83項目の箇条書きを含む規約内容を独自に省略・改定しない。招待は鯖主と管理人の双方の事前了承、スポイラーで隠してもネタバレは禁止、運営対応の最終判断は鯖主という原文の内容を維持する。
-目次はdetails openで初期表示し、開閉できる。PCでは左側の追従目次と右側本文、960px以下は目次を本文前へ配置し、620px以下は目次を1列にする。原文TXTのdownloadリンクを備える。
+5. SEO
+全ページ固有title/description/canonical/OG/Twitter/JSON-LD。共有WebSite.name・og:site_name=1chigoMilk、共通@id=https://1chigomilk.github.io/#website。組織ロゴはassets/favicon.png。既存sitemap.xmlと.nojekyllを保持。ブラウザのfavicon指定とGoogle検索結果への採用・更新は区別。検索インデックスや表示の再処理は未確認。
 
-3. 参加と連絡先
-「お茶会は招待制です。参加が気になったら、まずは『星々の幻境』のロビーでお会いしましょう。」という案内。
-「フレンド申請の前に、ロビーでひと声かけてもらえるとうれしいです。」と添える。招待には鯖主・管理人双方の事前了承が必要なことを示し、rules.html#rule-invitationへリンクする。
-dl.contact-detailsに、管理人の原神UID881381806、管理人・補足の連絡先いちごみるく（@1chigomilktaste）、鯖主アールグレイを通常の文字で表示する。
-UID・管理人IDの入力欄、コピーボタン、Clipboard処理はない。ハンドルのサービスは未指定なので特定サービスのURLを推測しない。フレンド申請・メッセージ・参加申請をサイトから送信しない。
+トップページindex.htmlのheadにユーザー指定のSearch Console所有権確認タグを1個保持する。
+<meta name="google-site-verification" content="c20Hxo4u88Aepoms1OzxHnqjGvbra4zc8grIhF5kUxw" />
+タグはページの視覚的表示を変えない。所有権確認・インデックス登録は別の処理である。
 
-4. 画像・文字・配色
-背景#17151b、本文#f2ece7、補助本文#cfc8d1、控えめな文字#b7aebc、アクセント#cbb69c。本文はゴシック系システムフォント1rem、行間1.95。h1・h2は明朝系、h3・規約の節見出しはゴシック系。見出しはfont-weight:500とtext-wrap:balance。外部フォントを読み込まない。
-本文ラッパー最大1160px、hero-stage最大1600px。基本の区画間余白104px、960px以下72px、420px以下56px。ヒーロー直後の活動紹介の上余白72px。960px以下で共通ナビゲーションと大半の区画をモバイル構成へ切り替え、2人の画像と本文は620px以下で1列にする。
-3ページのヘッダーは「みんなでお茶会」の文字だけとする。カップの図柄は外し、favicon.svgは暗色の背景と「茶」の文字を使う。画像の額縁や大きなAI呼びかけパネルは置かない。
+6. AIの使用
+新作集合絵はChatGPTの組み込み画像生成機能で制作。モデルの具体的な内部名・非公開プロンプトは確定できないため記載しない。画像生成は制作時だけ。サイト閲覧中にAIを呼び出さない。生成に用いた指示と採否は作業報告書に記録。
 
-4.1 新作ラウンジ絵
-assets/images/tea-lounge.pngは1672×941。参考画像10枚をもとに新しく描き上げた夜のラウンジで、左に暗い余白、右に大人頭身の人物10人を配置する。旧集合絵をそのまま編集したものとして扱わない。人数・姿・位置は作品上の構成であり、会員数、人物の氏名や役割を表す証拠ではない。
-hero-stageはwidth:min(1600px,100%)・aspect-ratio:1672/941のgrid、align-items:center。背景pictureはabsolute・inset:0・z-index:-1・opacity:0.58。imgをwidth/height:100%・object-fit:containとして全景を表示し、mask-imageの縦グラデーションで下端84%以降を透明へなじませる。旧版の縦横intersectマスクは使わない。
-hero-headingは上下64pxの余白。左のhero-copyは幅min(30%,350px)、見出しのspanをblockとして「みんなで」「お茶会」の2行にする。h1はclamp(2.8rem,4.6vw,4.25rem)、行間1.5、字間.08em。人物と主要テキストを分ける。
-960px以下ではstageを縦flex・aspect-ratio:auto、pictureをrelative・inset:auto・z-index:0・opacity:0.65へ変更。imgはheight:auto・aspect-ratio:1672/941。下端88%以降をフェードさせる。画像の下へ幅100%の文章を置き、headingの余白24px 0 8px、420px以下の上余白18px。見出しのspanはinlineにして通常の折返しにする。
-原画リンクはPCでは下26px・右端基準の絶対配置、960px以下では通常フローの右寄せ、margin:10px 24px 0、420px以下の右余白20px。背景pictureはaria-hidden=true、imgは空alt。原画リンクのaria-label・data-image-alt・data-captionとdialogのaltは新作の内容に合わせる。枠・角丸・影・ぼかしは追加しない。
+7. 検証
+規約articleの旧版との一致、13節83箇条、原文TXTバイト一致。内部参照・アンカー104件を静的確認。Chromiumの10幅（320/375/480/768/820/1024/1280/1440/1920/2560）×3ページ=30ケース、横はみ出し・ページJS例外・表示画像のデコード失敗なし。全幅でh1と画像の重なりを測定。モバイルメニュー開閉、リンククリックでの閉鎖、2種画像dialog、閉鎖後フォーカス復帰を確認。実ファイルの相対パスを静的検証したうえでCSS/JS/画像をオフラインHTMLに埋め込んで表示した。通常のHTTPナビゲーションと公開サイトの配信、実機Safari/iOSは未検証。
 
-4.2 新作の2人の挿絵
-assets/images/tea-story.png/.webpは1254×1254の正方形。ラウンジで2人がスケッチブックを囲む新作で、ちるたいむとの遊びを紹介する区画へ配置。最大幅440px（620px以下380px）、width:100%・height:auto、opacity:0.86で元の正方形を保つ。通常画像のalt、原PNGを開くリンクのdata-image-altとdata-captionも新作の内容に合わせる。
+8. リリース条件
+現行GitHub mainはaf0b771039b9f6b73d23ecc5739a5ee797edf67e（1140版＋確認タグ）。Pagesデプロイ成功を確認。1247版の新デザインは画像転送制約により未公開。V26.12.01.1317の公開用変更ZIPは15ファイルを元階層のまま一括適用する。最新HEADと照合し、別の変更を上書きしないこと。Pages成功に加え、公開URL・画像・CSS・確認タグを実際に検証するまで新デザイン公開済みとは扱わない。
 
-4.3 保持する旧素材と生成記録
-assets/images/image(20261130-231331).png：1671×941、RGBA、4,336,191バイト。
-同名ベースの.webp：1671×941、733,834バイト。
-assets/images/image(20261130-231340).png：1312×1199、RGBA、3,883,733バイト。
-同名ベースの.webp：1312×1199、529,166バイト。
-旧PNG・WebPの4件は削除・改名・上書きせず保持する。新作はtea-lounge.png（1672×941、2,632,526バイト）とtea-lounge.webp（同寸法、262,898バイト）、tea-story.png（1254×1254、2,893,242バイト）とtea-story.webp（同寸法、312,968バイト）。正確な生成プロンプト2本はassets/images/illustration-prompts.txt（8,068バイト）に保存済み。
-新作は組込み画像生成ツールで制作。配信用WebPはImageMagickで品質84、画素寸法を変えず生成する。追加参考画像10枚は制作入力で、公開リポジトリへ同梱しない。制作時のAI利用と異なり、公開サイト自体はAIを呼び出さない。picture/sourceでWebPを優先し、PNGへ代替する。ラウンジWebPはpreload・fetchpriority=high、挿絵はloading=lazy。拡大リンクは新作PNG、全3ページのOG/Twitter画像はtea-lounge.pngを参照する。
-
-5. GUIと操作
-全ページのヘッダーは、お茶会について（./）、お茶会の過ごし方（features.html）、サーバー規約（rules.html）、参加について（./#join）。現在ページをaria-current=pageで示し、フッターも3ページを結ぶ。本文へのスキップリンクを備える。
-モバイルメニューはdetails/summary。リンク選択で閉じ、開いている間のEscapeでは閉じてsummaryへフォーカスを戻す。
-2枚の画像のリンクから共通dialogをshowModalで開き、hrefの原PNG、data-image-alt、data-captionを設定する。閉じるボタン、Escape、ダイアログ外の背景クリックで閉鎖。表示中はbodyのスクロールを抑止し、閉じると元リンクへフォーカスを戻す。原画はobject-fit:containで画面内へ収める。
-JavaScript無効・showModal未対応時はhrefの原PNGへ通常遷移する。修飾キー付きクリックを独自処理で妨げない。
-prefers-reduced-motionでは滑らかなスクロールやアニメーションを止める。自動再生音声はない。
-
-6. 実装と運用
-ビルド不要の静的HTML/CSS/JavaScript。共有JSはinitMobileMenuとinitArtworkDialogを対象要素のforEachで初期化する。全ページにdialogがあることを前提にしない。コピー初期化やClipboard処理はない。
-紹介サイトからAIモデル・独自APIを呼び出さない。サイト自身のスラッシュコマンド、会員アカウント、送信フォーム、独自DB、アクセス解析、Cookie、localStorage、sessionStorageはない。Discord内のBotの用途とサイトの機能を区別する。
-正本は1chigoMilk/TeaPartyDiscordServerのmain。GitHub Pagesの配信元はmain / (root)。.nojekyllを置き、独自ワークフローは設けない。1120版は全22ソースファイルで、一覧はREADME.txtを参照。
-既存ファイル名を維持し、HTML/CSS/JSへ直接統合する。プレビューのdist・.openai・Git内部ファイルを納品ソースへ含めない。変更ZIPと完全引継ぎZIPは既存名を維持し、内容版をREADMEで判定する。
-
-7. SEOと出典
-3ページのタイトル・description・OG情報を各内容へ合わせる。共通WebSite.nameとog:site_nameは1chigoMilk。
-WebSite.@id：https://1chigomilk.github.io/#website
-WebSite.url：https://1chigomilk.github.io/
-紹介：https://1chigomilk.github.io/TeaPartyDiscordServer/
-過ごし方：https://1chigomilk.github.io/TeaPartyDiscordServer/features.html
-規約：https://1chigomilk.github.io/TeaPartyDiscordServer/rules.html
-canonicalとsitemap.xmlに3ページの正規URLを収録する。共有サイト名へコミュニティ名やBot名を追加しない。
-幻境の構造はHoYoverseスタジオテクニカルディレクターZhenzhong YiによるPlayStation.Blog（2025-10-10）の「星々の幻境」の節を確認した。
-https://blog.ja.playstation.com/2025/10/10/20251010-genshin/
-サイト上の公式案内：https://genshin.hoyoverse.com/miliastra_wonderland/
-Googleサイト名仕様：https://developers.google.com/search/docs/appearance/site-names?hl=ja
-ちるたいむ公式との相互紹介関係を維持する。外部リポジトリの実装仕様は対象外。
-
-8.0 1140版の検証状態
-PC 1440px、タブレット768px、スマートフォン幅375px/320pxの4幅×3ページ=計12表示を、HTML/CSS/JSをブラウザ内へ読み込んで確認。横はみ出し0、ページ内JavaScriptエラー0。新しい見出し・SEO説明・Bot紹介の整合を確認。規約HTML/TXT、CSS、JavaScript、全画像（新旧とも）は前版とバイト一致し未変更。GitHub上の変更ファイル10件は作業ファイルとGit blob SHAが完全一致。一般公開ページの直接HTTP取得は使用環境の制限で行えず、GitHub Pagesのビルド・デプロイ成功とGitHubソース照合によって公開更新を確認した。スマートフォン実機試験ではない。
-本体の公開コミット：Tea c34df34b90bbe84e950e49114613116b9aff4c20、Bot d35e8a3e0dea086ff714d04e2506e84d4c6c829e。Pages両件の成功はGitHub Actionsで確認。変更ZIPはTea6ファイル・Bot4ファイル、完全引継ぎZIPはTea22ファイル・Bot20ファイル（元階層のまま）。
-
-8. 1120版の検証状態
-新作2枚・配信用WebP・生成プロンプト・本体の実装照合とプレビューQAは完了。HTML/CSSのヒーロー構造・寸法・不透明度・レスポンシブ切替・代替文・新作参照、全3ページの共有画像とquery1120を4資料へ反映した。
-PC viewport1363×936ではclient1348=scroll1348、ヒーロー1348×758.640625。文章はx94/y258.796875、348×411.046875で、顔へ重ならないことを目視確認。375px iframeではclient360・画像360×202.59375、320pxはclient305・305×171.640625、768pxはclient753・753×423.78125。いずれもclientWidth=scrollWidthで全景を確認した。
-375pxで原PNG1672×941の完全読込み、dialogを開く→Escapeで閉じる→元リンクへフォーカス復帰を確認。PCの新挿絵1254×1254は440×440で表示し、原PNGの完全読込み・閉じるボタン・フォーカス復帰を確認。320pxのメニューから過ごし方へ移動後閉鎖、CSS1120、client305=scroll305を確認した。狭幅はiframe試験で、スマートフォン実機試験ではない。
-静的レビューは相対参照82件、規約本文完全一致、旧画像4件のSHA保持、未使用CSSなしを確認し、具体的な不具合はなかった。
-公開実装は0bf86de7067e230e28bd94c0bd1f45e93f273523、tree 7ced9bb9740502e2379e98cca23cf96c3a85f7d3。Pages run46561689293／deploy job142350534423はcompleted/success、2026-12-01 11:31:45 JSTに完了。11:32:29.982439 JSTにHTML3・CSS・新PNG2・WebP2・生成プロンプトの9件をHTTP200／ローカルバイト完全一致で確認した。
-公開ブラウザでCSS1120、新WebP1672×941／1254×1254の完全読込み、client1348=scroll1348、左2行見出し・全景・下端フェードを確認した。ヒーロー原PNG1672×941もcomplete=trueで、閉じるボタン後の元リンクへのフォーカス復帰trueを確認した。
-4資料は実装公開確認後に最終化し、次の文書コミットで反映する。上記9件に文書4件の配信照合を含めない。作業・変更ZIPの比較基準は1049版最終main b87755cd7307eddeee9df2ce62476bc93af76cfd。変更ZIPは13件、完全引継ぎは22件とする。
-
-9. 過去の公開記録と変更履歴
-9.1 1049版
-実装4bb01c6dcc2d8c4b52f16ff6a3ec751c5e6f0af5、tree c0f2b2cbd0ada427de4721bc3ef44e9e723866f9。Pages run46557641705／deploy job142336716923がcompleted/success、2026-12-01 10:59:59 JST公開。11:01:07.271250 JSTにHTML3・CSS・faviconの5件をHTTP200・バイト一致で確認した。
-PC・375／320／768px iframeの全景と横はみ出しなし、dialog・Escape・フォーカス復帰、メニュー遷移、訂正した交流本文を検証。静的レビューは相対参照82件・規約本文一致・旧画像4件保持、具体的不具合なし。寸法と公開UI等の詳細は作業報告書に保持する。文書4件は上記5件に含まず、1120版の実績へ流用しない。
-
-9.2 1032版
-実装a586d187a81319ded9923b27bcefefcce7d1e470、tree f4826fbffb7d816e9aa865c5e87de3642b95b3e4。Pages run46555430677／deploy job142329226099がcompleted/success、2026-12-01 10:42:36 JST公開。10:43:39.084410 JSTに4資料と.nojekyllを除く12件をHTTP200・バイト一致で確認した。
-PC・375／320px iframeの表示、dialog・フォーカス復帰、参加／規約へのキーボード移動、規約本文一致・旧画像4件保持を検証済み。詳細な数値と公開UIは作業報告書に残す。1032版最終mainはb74fa29234789bd758854c8645da428cc3466eca。旧版の記録を1120版へ流用しない。Google検索への反映は未確認、Search Consoleは未実施。スマートフォン実機・iOS等は未試験。
-
-9.3 0957版と変更履歴
-0957版の実装コミット76aabc67820fadb6e292ab41572891caf3ca9ae0、tree de9719bc24f52f1b2c724db42fba9d053db32bc5。Actions run46550676061、deploy job142312966684はcompleted/success、2026-12-01 10:06:59 JSTに完了。10:07:34.460790 JSTに.nojekyllを除く公開16ファイルのHTTP200と当該実装ソースとのバイト一致を確認した。これは旧版の記録。
-V26.12.01.1140：コミュニティの主題を「みんなで楽しく」へ修正。個別ステージのキネティックキックを見出し・メタ情報から外し、ホームと過ごし方、Bot側紹介を同期。レイアウト・画像・規約本文は不変。
-V26.12.01.1120：参考画像10枚をもとに新作のラウンジ絵と挿絵を制作し、PC左側の文章と狭幅の縦配置へ更新。旧画像4件・本文・規約を保持。
-V26.12.01.1049：交流の基本をゲーム内テキストチャット・Discordへ訂正。全景を薄い背景へ組み直し、PCの下部文字と狭幅の縦配置を分離。
-V26.12.01.1032：実際の活動・交流・創作を中心に本体と資料を更新。幻境と地域を整理し、全景の集合絵、文字ブランド、「茶」faviconへ変更。
-V26.12.01.0957：コピーUIと処理を撤去し、UID・IDを通常の文字表示へ統一。
-V26.12.01.0944：3ページと規約原文を持つ全17ファイルへ拡張。
-V26.12.01.0936：集合絵の薄い表示と閲覧リンクを分離。
-V26.12.01.0821：初版制作。
+【最終配布構成】
+公開用変更ZIP：公開基準からの新規・変更15ファイル（以下）。
+README.md
+README.txt
+assets/favicon.png
+assets/favicon.svg
+assets/images/illustration-prompts.txt
+assets/images/tea-lounge-doncha.png
+assets/images/tea-lounge-doncha.webp
+assets/images/tea-party-ensemble.png
+assets/images/tea-party-ensemble.webp
+assets/site.css
+features.html
+index.html
+rules.html
+仕様書.txt
+作業報告書.txt
+完全引継ぎキット：29ファイル。
+.nojekyll
+README.md
+README.txt
+assets/favicon.png
+assets/favicon.svg
+assets/images/illustration-prompts.txt
+assets/images/image(20261130-231331).png
+assets/images/image(20261130-231331).webp
+assets/images/image(20261130-231340).png
+assets/images/image(20261130-231340).webp
+assets/images/tea-lounge-doncha.png
+assets/images/tea-lounge-doncha.webp
+assets/images/tea-lounge.png
+assets/images/tea-lounge.webp
+assets/images/tea-party-ensemble.png
+assets/images/tea-party-ensemble.webp
+assets/images/tea-story.png
+assets/images/tea-story.webp
+assets/site.css
+assets/site.js
+features.html
+index.html
+references/E31A2345-2988-4614-B35F-9C7416E9A931.jpeg
+rules.html
+rules.txt
+sitemap.xml
+仕様書.txt
+作業報告書.txt
+検証記録.json
+references/と検証記録.jsonは引継ぎ専用。

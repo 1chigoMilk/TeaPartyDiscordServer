@@ -57,3 +57,7 @@ Style: refined and delicate anime illustration with controlled linework, subtle 
 
 No text, no captions, no labels, no logos, no watermark, no embedded UI, no icons, no border, no montage. Render only the finished illustration.
 
+
+
+V26.12.01.1247 — 12人の集合画の制作指示（会話の要約。内部プロンプト全文ではない）
+ユーザーが選んだ12人の参考画をベースに、全員が同じ夜の図書室・ソファ・テーブルを共有する。人物の顔を読み取れる形、いちごみるくの青髪と赤い瞳、ちるたいむの銀青髪と丸眼鏡・星飾り、鈍茶の白い帽子と黄色のフードを保つ。文字、ボタン、サイトUIなし。下側のテーブルと暗い余白へHTMLのタイトルを重ねる。採用：tea-party-ensemble.png / .webp。参考ファイルは引継ぎ用に保持。
