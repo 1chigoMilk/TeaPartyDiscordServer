@@ -15,7 +15,7 @@ rules.html：全文13節・83箇条、既存各節のid、目次、原文TXTへ�
 
 3. デザインと画像
 承認参考画像 references/E31A2345-2988-4614-B35F-9C7416E9A931.jpeg は原名・原バイトのまま引継ぎ専用で保持。新規描画は同じ12人が同一空間でくつろぐ構図。鈍茶の紫髪・白い帽子・黄フード、ちるたいむの銀青髪・丸眼鏡・青い瞳・星の意匠、いちごみるくの青い長髪・赤い瞳・黒白の衣装・花飾りを区別し、全員の顔を画面に収める。新作の画像ファイルに文字・ボタンを焼き込まない。
-新作PNG assets/images/tea-party-ensemble.png：1672×941、3,234,377 bytes。
+新作PNG assets/images/tea-party-ensemble.png：1672×941、2,990,947 bytes（可逆圧縮前3,234,377 bytes、RGB全画素一致）。
 WebP assets/images/tea-party-ensemble.webp：1672×941、451,056 bytes、PillowでWebP品質87に変換。通常はpicture/sourceからWebP、対応しない環境ではPNG、拡大リンクはPNG。全3ページのOG/Twitter共有画像をPNGへ変更。
 既存のtea-story.png/.webpは挿絵として維持。旧集合画像・旧素材・制作記録も保持。
 承認済みティーカップのSVG・180×180PNGをfaviconとして指定し、apple-touch-iconも指定。ヘッダー左は文字のみ。フッターの小さなロゴは保持。
@@ -39,7 +39,7 @@ HTML5、CSS、JavaScript。静的GitHub Pages。外部ライブラリ、追加�
 規約articleの旧版との一致、13節83箇条、原文TXTバイト一致。内部参照・アンカー104件を静的確認。Chromiumの10幅（320/375/480/768/820/1024/1280/1440/1920/2560）×3ページ=30ケース、横はみ出し・ページJS例外・表示画像のデコード失敗なし。全幅でh1と画像の重なりを測定。モバイルメニュー開閉、リンククリックでの閉鎖、2種画像dialog、閉鎖後フォーカス復帰を確認。実ファイルの相対パスを静的検証したうえでCSS/JS/画像をオフラインHTMLに埋め込んで表示した。通常のHTTPナビゲーションと公開サイトの配信、実機Safari/iOSは未検証。
 
 8. リリース条件
-現行GitHub mainはaf0b771039b9f6b73d23ecc5739a5ee797edf67e（1140版＋確認タグ）。Pagesデプロイ成功を確認。1247版の新デザインは画像転送制約により未公開。V26.12.01.1317の公開用変更ZIPは15ファイルを元階層のまま一括適用する。最新HEADと照合し、別の変更を上書きしないこと。Pages成功に加え、公開URL・画像・CSS・確認タグを実際に検証するまで新デザイン公開済みとは扱わない。
+V26.12.01.1317の公開実装コミット：b4499af4ed38331e4be9dc85015cf80410eb00a0。GitHub Pages実行：https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46576065230（completed/success、2026年12月1日13:29:40 JST時点）。公開用15ファイルを一括反映し、全ファイルのGit blob SHAと既存未変更ファイルの保持を照合。集合原画tea-party-ensemble.pngは転送容量対策として可逆圧縮（3,234,377→2,990,947 bytes、1672×941・RGB全画素一致、Git blob SHA c308168b543e217fa11e06c404885a27ebdf9736）。所有権確認タグはindex.htmlに維持。ユーザーはSearch Consoleのインデックス登録操作まで済ませたと報告しているが、Google側の登録状況は独立検証していない。公開HTTPの直接取得は環境制約により未確認。今回の文書更新は表示・実装を変えない。
 
 【最終配布構成】
 公開用変更ZIP：公開基準からの新規・変更15ファイル（以下）。

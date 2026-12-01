@@ -3,7 +3,14 @@
 対象：1chigoMilk/TeaPartyDiscordServer / main
 作業元：1247版の完成ZIP。公開版比較基準：af0b771039b9f6b73d23ecc5739a5ee797edf67e。
 
-【今回の追加入力・実施結果】
+【最新版の公開完了記録】
+原文：
+インデックス登録まで済ませたはず
+それはそれとして、GitHubの最新版反映を
+
+V26.12.01.1317の公開実装コミット：b4499af4ed38331e4be9dc85015cf80410eb00a0。GitHub Pages実行：https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46576065230（completed/success、2026年12月1日13:29:40 JST時点）。公開用15ファイルを一括反映し、全ファイルのGit blob SHAと既存未変更ファイルの保持を照合。集合原画tea-party-ensemble.pngは転送容量対策として可逆圧縮（3,234,377→2,990,947 bytes、1672×941・RGB全画素一致、Git blob SHA c308168b543e217fa11e06c404885a27ebdf9736）。所有権確認タグはindex.htmlに維持。ユーザーはSearch Consoleのインデックス登録操作まで済ませたと報告しているが、Google側の登録状況は独立検証していない。公開HTTPの直接取得は環境制約により未確認。今回の文書更新は表示・実装を変えない。
+
+【前工程の追加入力・実施結果】
 原文：
 公開して
 <meta name="google-site-verification" content="c20Hxo4u88Aepoms1OzxHnqjGvbra4zc8grIhF5kUxw" />
