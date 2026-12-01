@@ -71,6 +71,23 @@ h3 { font-size: 1.125rem; line-height: 1.7; }
 .hero-art-link { position: absolute; right: var(--gutter); bottom: 16px; color: var(--muted); font-size: .78rem; z-index: 2; text-decoration: underline; text-underline-offset: 3px; }
 .hero-art-link:hover { color: var(--text); }
 
+/* Large desktop: match the artwork width to the available viewport height.
+   The original 1920px cap and all narrow-screen layouts remain unchanged below this breakpoint. */
+@media (min-width: 1921px) {
+  .hero {
+    position: relative; isolation: isolate; overflow: clip;
+    background: var(--bg);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, transparent 30%, var(--bg) 100%),
+      url("images/tea-party-ambient.webp?v=V26.12.01.1404") center / cover no-repeat;
+  }
+  .hero-stage { max-width: max(1920px, calc((100svh - var(--header) - 1px) * 1672 / 941)); }
+  .hero-art { mask-image: linear-gradient(to right, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%); }
+}
+
+
 /* Editorial introduction and activity summary. */
 .about-section { margin-top: clamp(38px, 4.8vw, 72px); }
 .editorial-intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 92px); align-items: start; }
