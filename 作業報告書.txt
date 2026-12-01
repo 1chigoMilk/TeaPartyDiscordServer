@@ -75,7 +75,8 @@ UIDのコピー機能はなくていいよ
 基本はゲーム内テキストチャットか、Discord
 
 【原文プロンプト：参考画像を使った新規描画】
-参考画像なだけだから新しく画像描き上げて変えちゃってもいいよ この辺とか参考資料かな
+参考画像なだけだから新しく画像描き上げて変えちゃってもいいよ
+この辺とか参考資料かな
 
 【1120版の追加参考素材と新作】
 ユーザーが今回追加した参考画像は次の10枚。既存画像を固定した編集ではなく、新しく描き上げてサイトの画像を変更することを許可されている。
@@ -177,7 +178,12 @@ sitemap.xml
 PC確認：viewport1363×936、client1348=scroll1348。ヒーロー1348×758.640625、文章x94/y258.796875・348×411.046875。左文章が顔へ重ならないことを目視確認した。
 狭幅確認：375px iframeはclient360=scroll360・画像360×202.59375、320pxはclient305=scroll305・305×171.640625、768pxはclient753=scroll753・753×423.78125。全幅で全景と横はみ出しなしを確認。通常スクロールバー15px分の差を含み、スマートフォン実機試験ではない。
 操作確認：375pxでラウンジPNG1672×941を完全読込みし、dialog open→Escape close→元リンクへフォーカス復帰trueを確認。PCで新挿絵1254×1254を440×440で表示、原PNG complete→閉じるボタン→フォーカス復帰trueを確認。320pxのメニューからfeatures.htmlへ遷移するとメニューが閉じ、CSS1120、client305=scroll305であることを確認した。
-公開配信確認は未完了。過去版の公開成功実績は今回の確認に流用しない。
+静的レビュー：相対参照82件、規約本文完全一致、旧画像4件のSHA保持、未使用CSSなしを確認し、具体的な不具合はなかった。
+公開実装：0bf86de7067e230e28bd94c0bd1f45e93f273523、tree 7ced9bb9740502e2379e98cca23cf96c3a85f7d3。
+Pages公開：run46561689293／deploy job142350534423はcompleted/success、2026-12-01 11:31:45 JSTに完了した。
+公開HTTP照合：2026-12-01 11:32:29.982439 JSTに、HTML3・CSS1・新PNG2・WebP2・生成プロンプト1の9件全てをHTTP200／ローカルバイト完全一致で確認した。記録はteaparty-deliverables/public-verification-V26.12.01.1120.json。
+公開ブラウザ：https://1chigomilk.github.io/TeaPartyDiscordServer/ でCSS1120、新WebP1672×941／1254×1254の完全読込みを確認。client1348=scroll1348、左の2行見出し、絵の全景、下端フェードを目視確認した。ヒーローの拡大PNG1672×941もcomplete=trueで、閉じるボタン後に元リンクへのフォーカス復帰trueを確認した。
+公開記録の対象は上記実装コミット。4資料は実装公開確認後に最終化し、次の文書コミットで反映する。9件の配信照合に文書4件を含めず、過去版の公開成功実績も今回へ流用しない。
 
 【過去の公開・検証記録：1049版】
 1049版のHTML/CSSを読み、訂正後の交流方法、読み上げ先がDiscordのVCであること、背景pictureの配置・contain・opacity0.17・外周マスク、狭幅の縦配置、原画リンク、3ページの参照query1049を4資料と照合した。
@@ -235,9 +241,11 @@ V26.12.01.0957：UID/IDを通常の文字にし、コピー用UI・JS・CSSを�
 V26.12.01.0944：過ごし方・規約全文・原文TXTを追加して3ページ、全17ファイルへ拡張。
 V26.12.01.0936：集合絵の薄い表示と原寸閲覧を分離。
 V26.12.01.0821：提供イラストを使った公式紹介サイトの初版制作。
-1120版の変更ZIPは1049版最終main b87755cd7307eddeee9df2ce62476bc93af76cfdを比較基準に、HTML3件・CSS・4資料・新作画像4件・生成プロンプト1件の差分13件を元階層で収録する予定。完全引継ぎZIPは未変更の旧素材4件・規約原文・JS等も含む全22件を収録する。ルートREADME.txtから再開できるようにし、既存の0821を含むZIP名は維持する。版の判定は中の内容版1120を正とし、コードを省略した代替ファイルを入れない。
+1120版の変更ZIPは1049版最終main b87755cd7307eddeee9df2ce62476bc93af76cfdを比較基準に、HTML3件・CSS・4資料・新作画像4件・生成プロンプト1件の差分13件を元階層で収録する。完全引継ぎZIPは未変更の旧素材4件・規約原文・JS等も含む全22件を収録する。ルートREADME.txtから再開できるようにし、既存の0821を含むZIP名は維持する。版の判定は中の内容版1120を正とし、コードを省略した代替ファイルを入れない。
 
 【参照】
+1120実装：https://github.com/1chigoMilk/TeaPartyDiscordServer/commit/0bf86de7067e230e28bd94c0bd1f45e93f273523
+1120公開処理：https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46561689293
 1049実装：https://github.com/1chigoMilk/TeaPartyDiscordServer/commit/4bb01c6dcc2d8c4b52f16ff6a3ec751c5e6f0af5
 1049公開処理：https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46557641705
 1032実装：https://github.com/1chigoMilk/TeaPartyDiscordServer/commit/a586d187a81319ded9923b27bcefefcce7d1e470
