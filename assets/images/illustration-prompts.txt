@@ -1,0 +1,59 @@
+みんなでお茶会｜サイト挿絵 生成記録
+内容版：V26.12.01.1120
+生成方法：組込み画像生成ツール。参照画像はキャラクターと雰囲気の資料として使用。
+原画像は改名・上書きせず保持。新規PNGから画素寸法を変えずWebP（quality 84）を配信用に作成。
+画像は創作上の場面であり、会員名簿・実人数・ゲーム内スクリーンショットではありません。
+
+【tea-lounge.png / tea-lounge.webp：最終生成プロンプト】
+Use case: illustration-story.
+Asset type: a newly painted hero illustration for the Japanese gaming and Discord community website "みんなでお茶会". The title will be real HTML, never embedded in the image.
+
+Create an original, coherent, elegant wide 16:9 anime illustration, preferably 2560 x 1440, using the supplied images only as character-design and atmosphere references. Do NOT make a collage or merely reproduce a reference. This should feel like a quietly observed evening among friends in their familiar tea lounge after playing games.
+
+Website composition is essential: reserve the LEFT 38% of the canvas as very dark, low-detail negative space for a website title and a short paragraph. It is part of the same room: a softly shaded wall or curtain, with barely visible architectural texture. No person, bright object, lamp, busy book spines, or readable marks in that left text area. The right 62% contains the gathering, naturally arranged in several depths around a low tea table and sofas. The image edges and the lower edge transition naturally into charcoal plum shadows near #17151b. Keep the whole group inside the frame with breathing room; no head, face, hair ornament, or outermost person clipped by an edge. No vignetting over faces. Do not crop the group to a banner.
+
+Scene: a tasteful blend of the warm wooden library and modern gaming lounge in the references: tall night windows, deep blue night outside, warm small amber table lamps, rich wood shelves and a few plants, comfortable dark sofas, blue-and-white porcelain tea service, a modest plate of cakes. A quiet computer desk in the background can suggest the shared gaming space; screens are dim, with no legible UI or game logos. Restrained detail, a believable inhabited room.
+
+Exactly ten distinct young-adult characters, recognizable from the references, NOT chibi:
+1) short tousled dark brown hair, violet eyes, casual black jacket with subtle red piping;
+2) blue-haired man with black rectangular glasses, purple-and-black broad pointed wizard hat with small candle ornaments and infinity motif, white shirt and purple vest;
+3) cheerful man with long flowing pale-blue/silver wavy hair, blue eyes, white coat, eye/fish pins, black clothes underneath;
+4) calm man with long pale-blue/silver hair tied low, blue eyes, black coat, blue eye-shaped brooch and delicate silver chains;
+5) ash-blond/light-brown-haired man with green eyes, green-lens goggles on his head and lime-green/black jacket;
+6) long light-blue-haired woman with red/pink eyes, black-and-white embroidered Victorian dress, blue-white flower and black ribbon in her hair;
+7) short split black-and-white-haired man with teal eyes, black headphones resting at his neck, white/black hoodie;
+8) sleepy short white/lilac-haired man with small curved blue-violet horns and black strapped jacket, comfortably leaning into a blanket;
+9) lively orange/black/white-haired man with animal ears, amber eyes, small paw/bone hair ornaments, orange-black-white jacket;
+10) pale-lavender long-haired woman with blue eyes, a navy-and-white lace tea dress and matching floral headpiece.
+
+References:
+Image 1 (six friends in a modern blue night lounge): spatial mood and characters 5-10.
+Image 2 (four friends at a wooden library tea table): characters 1-4 and amber lighting.
+Image 3 (two-character sheet): appearance details of characters 3 and 4 only; no sheet layout, no labels.
+Image 4 (long light-blue-haired woman with red eyes): accurate hair, eye, black-and-white dress and flower accessory details for character 6.
+Image 5 (orange/black/white-haired man with animal ears): accurate appearance, amber eyes, paw/bone accessories and casual clothes for character 9.
+
+Use varied, natural poses: some sharing a small conversation, one pouring tea, some quietly listening, the sleepy member resting. Do not line everybody up looking at the camera. All ten faces must be separately readable; do not duplicate characters. Normal young-adult proportions and anatomically credible, unobtrusive hands.
+
+Style: finely drawn Japanese anime editorial key art, delicate expressive linework, painterly interiors, restrained cinematic lighting, rich but muted navy/charcoal/plum with small warm amber highlights and porcelain blue. Softer contrast in the room than in the faces. Relaxed and welcoming rather than grandiose, glossy, sparkly, or promotional. Preserve each character's distinctive design without excessive trinket detail.
+
+No lettering, no words, no logo, no watermark, no website mockup, no border, no multi-panel layout, no floating icons, no sparkle overlay, no blank white area. Render only the complete original illustration.
+
+【tea-story.png / tea-story.webp：最終生成プロンプト】
+Use case: illustration-story.
+Asset type: square supporting illustration for the community section of the "みんなでお茶会" website, 1:1 composition.
+
+Create a NEW original Japanese anime editorial illustration of two familiar young-adult friends sharing an idea for a story or a drawing over tea in their comfortable evening lounge. This is a quiet candid moment, not a posed portrait and not a collage. Use the references as character-design and visual style references only.
+
+Image 1: the long pale-lavender-haired, blue-eyed woman with a navy-and-white lace dress and floral headpiece. Preserve those distinct features.
+Image 2: the long light-blue-haired, red/pink-eyed woman with a black-and-white embroidered Victorian dress and blue-white flower with black ribbon in her hair. Preserve those distinct features.
+Image 3: the already approved evening lounge hero illustration. Match its restrained linework, rich charcoal/plum and navy room, amber lamplight, porcelain-blue details, and painterly material rendering. This is the same kind of room and the same visual world, but a genuinely new composition.
+
+Scene: seated at a little wooden table in that lounge, the two friends are turned slightly toward each other, both faces fully visible in three-quarter view. The lavender-haired friend softly smiles and gestures toward an open sketchbook; the red-eyed friend leans in to look with an interested, relaxed expression and lightly holds a pencil. The open sketchbook contains only a few loose, small, wordless fantasy sketches, not legible writing. A blue-and-white porcelain teacup and modest pastry plate sit beside it. Quiet dark shelves, a plant and distant night-window light form a softly painted background. A small warm lamp is outside the frame, providing gentle amber illumination.
+
+Composition: balanced square image, waist-up framing with both heads, all hair ornaments, visible hands and the sketchbook fully INSIDE the frame; leave comfortable breathing room around their heads and at the sides. No crops through faces, accessories, hands or the sketchbook. Both belong in one coherent scene with natural proportions and credible hands. No additional people. Keep the important faces and shared book clear at small website sizes.
+
+Style: refined and delicate anime illustration with controlled linework, subtle facial expression, attractive but understated detail, soft painterly interior light. Young-adult proportions, NOT chibi. Use the third reference's subdued nighttime palette; avoid a high-key white conservatory, purple haze, sparkling effects, excessive ornamental clutter, or glossy oversaturated skin.
+
+No text, no captions, no labels, no logos, no watermark, no embedded UI, no icons, no border, no montage. Render only the finished illustration.
+

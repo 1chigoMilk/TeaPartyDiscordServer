@@ -1,5 +1,5 @@
 みんなでお茶会 公式サイト 仕様書
-内容版：V26.12.01.1049
+内容版：V26.12.01.1120
 内容更新日：2026年12月1日（日本時間）
 
 1. 目的と情報の扱い
@@ -11,7 +11,7 @@
 全3ページと規約原文TXTで構成する。既存ファイル名を維持する。
 
 2.1 index.html
-冒頭：文字ブランド、コミュニティ名、短い紹介、#aboutと#joinへの導線。hero-stage内の全景背景と文章を同じ領域に配置し、960px以下では背景と文章を縦に並べる。原PNG閲覧リンク「イラストを見る」を残す。
+冒頭：文字ブランド、コミュニティ名、短い紹介、#aboutと#joinへの導線。PCでは新作ラウンジ絵の左の余白へ文章を置き、960px以下では全景と文章を縦に分ける。新作PNGの原画閲覧入口を残す。
 #about：キネティックキック、ゲーム内テキストチャットかDiscordでの交流、ほかのゲームとDiscordという3項目を掲載する。続く補足で、星々の幻境が原神内のUGCコンテンツで、ドールによるロビー交流や各種ステージを楽しめることを説明する。地域表記は「原神での活動地域：Asia」の1か所。公式案内https://genshin.hoyoverse.com/miliastra_wonderland/へリンクする。
 ちるたいむの区画：2人のイラストと、疑問の共有・メンバー像の画像・即興小説から場面画像を作る遊びを紹介し、features.html#chilltimeへ案内する。
 聞き専の区画：複数の読み上げBotで文字を音声にできることを紹介し、features.html#listeningへ案内する。
@@ -39,24 +39,26 @@ UID・管理人IDの入力欄、コピーボタン、Clipboard処理はない。
 
 4. 画像・文字・配色
 背景#17151b、本文#f2ece7、補助本文#cfc8d1、控えめな文字#b7aebc、アクセント#cbb69c。本文はゴシック系システムフォント1rem、行間1.95。h1・h2は明朝系、h3・規約の節見出しはゴシック系。見出しはfont-weight:500とtext-wrap:balance。外部フォントを読み込まない。
-本文ラッパー最大1160px、hero-stage最大1440px。基本の区画間余白104px、960px以下72px、420px以下56px。ヒーロー直後のactivities-sectionは上余白72px。960px以下で共通ナビゲーションと大半の区画をモバイル構成へ切り替え、2人の画像と説明の組み合わせは620px以下で1列にする。
+本文ラッパー最大1160px、hero-stage最大1600px。基本の区画間余白104px、960px以下72px、420px以下56px。ヒーロー直後の活動紹介の上余白72px。960px以下で共通ナビゲーションと大半の区画をモバイル構成へ切り替え、2人の画像と本文は620px以下で1列にする。
 3ページのヘッダーは「みんなでお茶会」の文字だけとする。カップの図柄は外し、favicon.svgは暗色の背景と「茶」の文字を使う。画像の額縁や大きなAI呼びかけパネルは置かない。
 
-4.1 集合絵
-1032版のfigure.hero-sceneを廃止。heroはposition:relative・isolation:isolate、hero-stageはwidth:min(1440px,100%)・aspect-ratio:1671/941のgridで、align-items:endとする。背景picture.hero-backdropはabsolute・inset:0・z-index:-1・opacity:0.17。imgをwidth/height:100%・object-fit:containとして全景を収め、coverによる切り抜きは行わない。
-mask-imageは左右用と上下用のlinear-gradientをmask-composite:intersectで合成する。左右0〜4%と96〜100%、上下0〜4%と94〜100%だけを透明へフェードさせる。枠・影・角丸・blurは使わない。PCのhero-headingは2列、下余白42pxでヒーロー下部へ配置する。
-960px以下ではhero-stageを縦のflex・aspect-ratio:autoへ変更。pictureをrelative・inset:auto・z-index:0へ、imgをheight:auto・aspect-ratio:1671/941へ切り替え、画像の後に文章を通常フローで配置する。hero-headingは1列、余白24px 0 8px（420px以下の上余白18px）。
-閲覧リンク「イラストを見る」はPCでは上20px・右端基準の絶対配置、960px以下ではposition:static・align-self:flex-end・上余白10pxの通常フローとする。背景pictureはaria-hidden=true、imgは空altの装飾扱い。閲覧リンクのaria-label・data-image-alt・data-captionと、拡大時の代替文を維持し、dialogでは元の濃さで原PNG全体を表示する。
+4.1 新作ラウンジ絵
+assets/images/tea-lounge.pngは1672×941。参考画像10枚をもとに新しく描き上げた夜のラウンジで、左に暗い余白、右に大人頭身の人物10人を配置する。旧集合絵をそのまま編集したものとして扱わない。人数・姿・位置は作品上の構成であり、会員数、人物の氏名や役割を表す証拠ではない。
+hero-stageはwidth:min(1600px,100%)・aspect-ratio:1672/941のgrid、align-items:center。背景pictureはabsolute・inset:0・z-index:-1・opacity:0.58。imgをwidth/height:100%・object-fit:containとして全景を表示し、mask-imageの縦グラデーションで下端84%以降を透明へなじませる。旧版の縦横intersectマスクは使わない。
+hero-headingは上下64pxの余白。左のhero-copyは幅min(30%,350px)、見出しのspanをblockとして「みんなで」「お茶会」の2行にする。h1はclamp(2.8rem,4.6vw,4.25rem)、行間1.5、字間.08em。人物と主要テキストを分ける。
+960px以下ではstageを縦flex・aspect-ratio:auto、pictureをrelative・inset:auto・z-index:0・opacity:0.65へ変更。imgはheight:auto・aspect-ratio:1672/941。下端88%以降をフェードさせる。画像の下へ幅100%の文章を置き、headingの余白24px 0 8px、420px以下の上余白18px。見出しのspanはinlineにして通常の折返しにする。
+原画リンクはPCでは下26px・右端基準の絶対配置、960px以下では通常フローの右寄せ、margin:10px 24px 0、420px以下の右余白20px。背景pictureはaria-hidden=true、imgは空alt。原画リンクのaria-label・data-image-alt・data-captionとdialogのaltは新作の内容に合わせる。枠・角丸・影・ぼかしは追加しない。
 
-4.2 2人のイラスト
-ちるたいむとの遊びを紹介するcommunity-sceneに配置。元の1312×1199比率を保ち、picture内のimgをwidth:100%、height:autoで表示する。通常表示のportrait-artはopacity:0.86、最大幅440px（620px以下380px）。原画の切り抜き・描き直しはしない。
+4.2 新作の2人の挿絵
+assets/images/tea-story.png/.webpは1254×1254の正方形。ラウンジで2人がスケッチブックを囲む新作で、ちるたいむとの遊びを紹介する区画へ配置。最大幅440px（620px以下380px）、width:100%・height:auto、opacity:0.86で元の正方形を保つ。通常画像のalt、原PNGを開くリンクのdata-image-altとdata-captionも新作の内容に合わせる。
 
-4.3 保持する素材
+4.3 保持する旧素材と生成記録
 assets/images/image(20261130-231331).png：1671×941、RGBA、4,336,191バイト。
 同名ベースの.webp：1671×941、733,834バイト。
 assets/images/image(20261130-231340).png：1312×1199、RGBA、3,883,733バイト。
 同名ベースの.webp：1312×1199、529,166バイト。
-原PNG・配信用WebPは今回変更しない。picture/sourceでWebPを優先し、PNGへ代替できる。集合絵はpreload・fetchpriority=high、2人の絵はloading=lazy。拡大表示とOG/Twitter共有画像は原PNGを使う。
+旧PNG・WebPの4件は削除・改名・上書きせず保持する。新作はtea-lounge.png（1672×941、2,632,526バイト）とtea-lounge.webp（同寸法、262,898バイト）、tea-story.png（1254×1254、2,893,242バイト）とtea-story.webp（同寸法、312,968バイト）。正確な生成プロンプト2本はassets/images/illustration-prompts.txt（8,068バイト）に保存済み。
+新作は組込み画像生成ツールで制作。配信用WebPはImageMagickで品質84、画素寸法を変えず生成する。追加参考画像10枚は制作入力で、公開リポジトリへ同梱しない。制作時のAI利用と異なり、公開サイト自体はAIを呼び出さない。picture/sourceでWebPを優先し、PNGへ代替する。ラウンジWebPはpreload・fetchpriority=high、挿絵はloading=lazy。拡大リンクは新作PNG、全3ページのOG/Twitter画像はtea-lounge.pngを参照する。
 
 5. GUIと操作
 全ページのヘッダーは、お茶会について（./）、お茶会の過ごし方（features.html）、サーバー規約（rules.html）、参加について（./#join）。現在ページをaria-current=pageで示し、フッターも3ページを結ぶ。本文へのスキップリンクを備える。
@@ -68,7 +70,7 @@ prefers-reduced-motionでは滑らかなスクロールやアニメーション�
 6. 実装と運用
 ビルド不要の静的HTML/CSS/JavaScript。共有JSはinitMobileMenuとinitArtworkDialogを対象要素のforEachで初期化する。全ページにdialogがあることを前提にしない。コピー初期化やClipboard処理はない。
 紹介サイトからAIモデル・独自APIを呼び出さない。サイト自身のスラッシュコマンド、会員アカウント、送信フォーム、独自DB、アクセス解析、Cookie、localStorage、sessionStorageはない。Discord内のBotの用途とサイトの機能を区別する。
-正本は1chigoMilk/TeaPartyDiscordServerのmain。GitHub Pagesの配信元はmain / (root)。.nojekyllを置き、独自ワークフローは設けない。全17ソースファイルの完全な一覧はREADME.txtを参照。
+正本は1chigoMilk/TeaPartyDiscordServerのmain。GitHub Pagesの配信元はmain / (root)。.nojekyllを置き、独自ワークフローは設けない。1120版は全22ソースファイルで、一覧はREADME.txtを参照。
 既存ファイル名を維持し、HTML/CSS/JSへ直接統合する。プレビューのdist・.openai・Git内部ファイルを納品ソースへ含めない。変更ZIPと完全引継ぎZIPは既存名を維持し、内容版をREADMEで判定する。
 
 7. SEOと出典
@@ -85,7 +87,14 @@ https://blog.ja.playstation.com/2025/10/10/20251010-genshin/
 Googleサイト名仕様：https://developers.google.com/search/docs/appearance/site-names?hl=ja
 ちるたいむ公式との相互紹介関係を維持する。外部リポジトリの実装仕様は対象外。
 
-8. 1049版の検証状態
+8. 1120版の検証状態
+新作2枚・配信用WebP・生成プロンプト・本体の実装照合とプレビューQAは完了。HTML/CSSのヒーロー構造・寸法・不透明度・レスポンシブ切替・代替文・新作参照、全3ページの共有画像とquery1120を4資料へ反映した。
+PC viewport1363×936ではclient1348=scroll1348、ヒーロー1348×758.640625。文章はx94/y258.796875、348×411.046875で、顔へ重ならないことを目視確認。375px iframeではclient360・画像360×202.59375、320pxはclient305・305×171.640625、768pxはclient753・753×423.78125。いずれもclientWidth=scrollWidthで全景を確認した。
+375pxで原PNG1672×941の完全読込み、dialogを開く→Escapeで閉じる→元リンクへフォーカス復帰を確認。PCの新挿絵1254×1254は440×440で表示し、原PNGの完全読込み・閉じるボタン・フォーカス復帰を確認。320pxのメニューから過ごし方へ移動後閉鎖、CSS1120、client305=scroll305を確認した。狭幅はiframe試験で、スマートフォン実機試験ではない。
+公開配信確認は未完了。作業・変更ZIPの比較基準は1049版最終main b87755cd7307eddeee9df2ce62476bc93af76cfd。変更ZIPは13件、完全引継ぎは22件とする。
+
+9. 過去の公開記録と変更履歴
+9.1 1049版
 1049版のHTML/CSSを読み、交流方法、DiscordのVCという読み上げ先の明示、背景pictureの配置・contain・opacity0.17・外周マスク、狭幅の縦配置、原画リンク、3ページの参照query1049を資料と照合した。JS・favicon・原画像・規約本文は変更していない。
 最終ブラウザQAは完了。PC viewport1363pxではclient1348px・背景1348×759.09375、自然寸法1671×941。見出し上端567.4375pxは下段の顔より下にあり、全員の顔を文字で覆わず、外周が背景へなじむことを目視確認した。
 375px iframeではclient360px・画像360×202.71875、320pxではclient305px・305×171.75、768pxではclient753px・753×424.03125。全てclientWidth=scrollWidthで全景を確認し、横はみ出しなし。原画リンクは文章の下の右寄せで、margin:10px 24px 0、420px以下の右余白20pxを現物と照合した。
@@ -93,10 +102,9 @@ Googleサイト名仕様：https://developers.google.com/search/docs/appearance/
 静的レビューは具体的不具合なし。相対参照82件、メタデータ整合、規約本文完全一致、原画4件のハッシュ維持、旧hero-sceneと未使用CSSの撤去を確認した。本体はmainへ反映済み（4bb01c6dcc2d8c4b52f16ff6a3ec751c5e6f0af5、tree c0f2b2cbd0ada427de4721bc3ef44e9e723866f9）。
 1049版の公開配信確認は完了。Pages run46557641705、deploy job142336716923はcompleted/successで、2026-12-01 10:59:59 JSTに完了した。11:01:07.271250 JSTにHTML3件・CSS・faviconの5件のHTTP200・ローカルバイト一致を確認した。
 公開ブラウザでCSS1049、背景1348×759.09375、原画1671×941（complete=true）を確認。集合全景、外周が背景へなじむこと、下部の文章を目視確認した。ホームの訂正文と、ヘッダーからfeatures.htmlへ移動した先の#gamesのゲーム内テキストチャット・Discord、#listeningのDiscordのVCを確認し、ホームへ戻った。
-4資料は実装公開を確認後に最終化し、次の文書コミットで反映する。上記5件には文書4件の配信照合を含めない。未変更の原画像等について、以下の1032版記録を1049版の新規配信照合として扱わない。
+上記は1049版の記録で、5件には文書4件の配信照合を含めない。1120版の成功記録へ流用しない。
 
-9. 過去の公開記録と変更履歴
-9.1 1032版
+9.2 1032版
 HTML、CSS、JS、SVG、サイトマップを読み、構成・表示指定・操作と資料を照合済み。静的レビューで不具合なし、規約本文の旧HEADとの一致、原PNG/WebP4件のハッシュ維持を確認した。
 最終ブラウザQAは完了。集合絵は原寸1671×941に対しPC1040×585.656、375px iframe336×189.203、320px iframe281×158.234で表示され、両狭幅で全景が目視確認できた。文書幅1348／360／305とscrollWidthが一致し、横はみ出しなし。狭幅は通常スクロールバー15px分の差を含む。文字だけのヘッダーを確認した。
 過ごし方と規約をPCで、過ごし方を375px、規約を320pxでも確認。本文折返し、モバイルメニューから過ごし方へ移動後の閉鎖、320pxホームの参加欄移動、規約の招待条件へのキーボード遷移を確認した。目標の節見出しは固定ヘッダー下約104pxへ収まった。集合絵dialogはPCと375pxで全景を表示し、PC Escape／375px閉じるボタンでの閉鎖と元リンクへのフォーカス復帰が正常だった。
@@ -105,8 +113,9 @@ HTML、CSS、JS、SVG、サイトマップを読み、構成・表示指定・�
 上記は1032版の実装コミットの配信検証記録で、12件には文書4件の照合を含めない。1049版の作業基準となる1032版最終mainはb74fa29234789bd758854c8645da428cc3466eca。
 原PNG/WebPと規約原文は維持。Google検索への反映は未確認、Search Consoleは未実施。スマートフォン実機・iOS等の試験は実施していない。過去のiframe試験や0957版の公開成功を1032版の検証完了として扱わない。
 
-9.2 0957版と変更履歴
+9.3 0957版と変更履歴
 0957版の実装コミット76aabc67820fadb6e292ab41572891caf3ca9ae0、tree de9719bc24f52f1b2c724db42fba9d053db32bc5。Actions run46550676061、deploy job142312966684はcompleted/success、2026-12-01 10:06:59 JSTに完了。10:07:34.460790 JSTに.nojekyllを除く公開16ファイルのHTTP200と当該実装ソースとのバイト一致を確認した。これは旧版の記録。
+V26.12.01.1120：参考画像10枚をもとに新作のラウンジ絵と挿絵を制作し、PC左側の文章と狭幅の縦配置へ更新。旧画像4件・本文・規約を保持。
 V26.12.01.1049：交流の基本をゲーム内テキストチャット・Discordへ訂正。全景を薄い背景へ組み直し、PCの下部文字と狭幅の縦配置を分離。
 V26.12.01.1032：実際の活動・交流・創作を中心に本体と資料を更新。幻境と地域を整理し、全景の集合絵、文字ブランド、「茶」faviconへ変更。
 V26.12.01.0957：コピーUIと処理を撤去し、UID・IDを通常の文字表示へ統一。
