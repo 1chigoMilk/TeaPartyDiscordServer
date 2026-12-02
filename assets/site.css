@@ -45,6 +45,11 @@ h3 { font-size: 1.125rem; line-height: 1.7; }
 .skip-link { position: fixed; z-index: 100; top: -100px; left: 20px; padding: 8px 20px; color: var(--bg); background: var(--text); }
 .skip-link:focus { top: 12px; }
 
+.related-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.related-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; max-width: 100%; padding: 7px 12px; border: 1px solid var(--line); border-radius: 4px; color: var(--accent); font-size: .8rem; line-height: 1.5; }
+.related-link:hover { border-color: var(--accent); color: var(--text); background: #e7ceb40d; }
+.related-link span { flex: none; }
+
 /* Global navigation — a restrained, text-only brand. */
 .site-header { position: sticky; z-index: 30; top: 0; background: #181824f5; border-bottom: 1px solid var(--line); }
 .header-inner { width: min(1440px, calc(100% - var(--gutter) * 2)); min-height: var(--header); display: flex; justify-content: space-between; align-items: center; gap: 28px; margin-inline: auto; }
