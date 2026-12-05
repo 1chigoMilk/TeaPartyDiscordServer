@@ -81,6 +81,10 @@ h3 { font-size: 1.125rem; line-height: 1.7; }
 .hero-foot p span { padding-inline: 6px; color: var(--accent); }
 .hero-art-link { color: var(--muted); font-size: .8rem; z-index: 2; text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; gap: 6px; }
 .hero-art-link:hover { color: var(--text); }
+.hero-art-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 14px; min-width: 0; }
+.artwork-note { display: block; color: var(--muted); font-size: .75rem; line-height: 1.65; letter-spacing: 0; }
+.chapter-figure figcaption .artwork-note { margin-top: 4px; }
+
 
 /* Invitation steps. */
 .join-steps { list-style: none; padding: 0; margin: 23px 0 0; }
@@ -308,6 +312,8 @@ body.has-open-art { overflow: hidden; }
   .hero-actions .action-link { gap: 4px; font-size: .77rem; }
   .hero-actions .hero-primary { padding-inline: 11px; }
   .hero-foot { justify-content: center; gap: 0 14px; }
+  .hero-art-meta { width: 100%; justify-content: center; text-align: center; }
+  .hero-art-meta .artwork-note { flex-basis: 100%; padding-bottom: 7px; }
   .hero-foot p { font-size: .73rem; }
   :root { --gutter: 21px; --header: 61px; }
   .header-inner { gap: 12px; }
