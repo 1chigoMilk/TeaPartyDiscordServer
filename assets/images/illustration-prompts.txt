@@ -1,3 +1,24 @@
+【V26.12.06.1239：下層3ページの専用挿絵6枚と配信最適化】
+依頼：14人のキャラクター設定資料を参照し、公式サイトに不足する挿絵を選定・生成・修正し、完成まで反映する。キネティックキック用は鈍茶、ころさん、ビス。
+基準：c3d8a78f19dae17851c247035dab455ba04757e9。使用AI：ChatGPT（GPT-6.2）、ChatGPT画像生成（内部モデル識別名未確認）。設定資料原本は非公開のまま。
+配置：features.htmlのgames・chilltime・creationの既存画像3枚を専用イラストに置換。discord.htmlのchat・listeningに2枚、kinetic-kick.htmlのpracticeに1枚を追加。トップの集合画・ソロ画・運営側イラスト、参加案内、規約、CSS、JS、OGP、SEO、招待条件、公開URLを維持。古い画像資産を削除しない。イラストは創作上のイメージであり、実際のDiscord画面や競技画面、設定資料との完全一致を保証するものではない。
+画像：6種類それぞれWebPのPC用と800×450のモバイル用を生成。表示寸法・srcset・sizes・alt・遅延読み込み・既存拡大表示を指定。ロウソクの炎を局所レタッチしたキネ用修正版を採用。画像計2,394,046バイト。各画像のGit blob SHAを転送マニフェストと照合済み。12画像とHTML3ページを同一コミットに収める。
+検証：現行mainのSHA・既存HTML blob SHA、6掲載位置の一意性、図以外のHTML完全一致、ID重複なし、12画像参照、既存lightbox属性の整合を静的検証。ブラウザでの公開描画の独立検証は別途必要。
+初心者向け：新しいイラストを各活動の説明に配置し、小さい画面では小さいファイルを読み込む。元の紹介文・ルール・参加方法は変えない。今後は最新mainを正本とする。
+
+assets/images/tea-discord-lounge.webp | 1536×864 | 152582 bytes | Git blob 5d68e9f21fd3613ba2e5444a596cf35afd8aa664 | SHA-256 81faef233105ae52fd81b9f4ace3f9d7c39d9147da7bf45e77a32596e1fe7044
+assets/images/tea-discord-lounge-mobile.webp | 800×450 | 76912 bytes | Git blob 4f35fa870013995a370459524fd8e67d57377cb9 | SHA-256 53e08eeb8fbab9cbeb72cc11686ce40b0d8c022cc282df4787913d3ab49f5a99
+assets/images/tea-discord-voice.webp | 1600×900 | 305388 bytes | Git blob 59e5fd1c7db42f78def087f732c6c3da1b95f297 | SHA-256 ecb4dd5c82ac67c6d939706809f6c4ebd5e293c69104705d5ab0b86043b04055
+assets/images/tea-discord-voice-mobile.webp | 800×450 | 106010 bytes | Git blob d84d94fff4229b14a7db3c66e2d4ea68d50a71a9 | SHA-256 39c6fac8eb71dd606277fc91b6431360f5d4c9741169560330b14c97db6905b2
+assets/images/tea-game-friends.webp | 1600×900 | 286110 bytes | Git blob 889341aeeab9bbbd3d7e9357a1f4f5ad672c6e27 | SHA-256 8813fc8001fc5324a9a80ea9022af3fdc7dee9c29f1682ec0dcb1d646d01a043
+assets/images/tea-game-friends-mobile.webp | 800×450 | 99400 bytes | Git blob cb809293be3f100e9c987243c2b8ce48641a0952 | SHA-256 fefe8a48a53bbe1549b12839dff3ee0cb65ffcb4ee60bf0ea20bcf19326e0bc5
+assets/images/tea-ai-development.webp | 1600×900 | 312554 bytes | Git blob 3c5a64b43332adcb15ac10d86512f83e89803013 | SHA-256 4387b0fde325686daf6401525a3f64528f8607f2f840682562ac6e6b6b7546cb
+assets/images/tea-ai-development-mobile.webp | 800×450 | 104198 bytes | Git blob 860e55423458d40caff46d8be0aacff78e712c2a | SHA-256 6f3b1ed511af2657cb152b0c94b5494818c972073de614102b8784bc1e68ba05
+assets/images/tea-kinetic-strategy.webp | 1600×900 | 322538 bytes | Git blob 14e21acce674e4efca80c3e5b26a7124329def92 | SHA-256 c03b358ce77aa1d915290c973d4269882fb78e405b43f34230af390c95c06aad
+assets/images/tea-kinetic-strategy-mobile.webp | 800×450 | 115860 bytes | Git blob 96a9bdeebf91f2144f054e544a505b91d86684a8 | SHA-256 ebbdfb1dc3440d0789adfb7a657bae0dba1c91010f2250f95e85ca9b28cd5bed
+assets/images/tea-creative-atelier.webp | 1600×900 | 382534 bytes | Git blob 4b0dcd66bc934e6235e19a82ef12526744efc751 | SHA-256 a32011e57e259788f7749d1f78b5d4e4eaa2372e6c01dd3c0bfcc137f46309fc
+assets/images/tea-creative-atelier-mobile.webp | 800×450 | 129960 bytes | Git blob 2d1bfab7ff40ac1e77abca6ce80f3a954aa303c3 | SHA-256 e54d2a482ce66d05b9f3d3863ea8d0be60f40d76621bdb137110eb0deff1cad4
+
 【V26.12.04.1744：情報構造・アートディレクションの刷新／現行仕様】
 依頼原文：「もっと構成を整理してほしい
 6人の画像を消してもいいかもしれないが
