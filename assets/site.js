@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const mobileQuery = window.matchMedia('(max-width: 1100px)');
+  const mobileQuery = window.matchMedia('(max-width: 1280px)');
 
   function isPrimaryAction(event) {
     return !event.defaultPrevented && event.button === 0 &&
@@ -85,7 +85,7 @@
       if (containsFocus) {
         const desktopLinks = [...document.querySelectorAll('.desktop-nav a')];
         const destination = desktopLinks.find(link => active.href && link.href === active.href) ||
-          desktopLinks.find(link => link.getAttribute('aria-current') === 'page') ||
+          desktopLinks.find(link => link.hasAttribute('aria-current')) ||
           document.querySelector('.brand');
         if (destination) destination.focus({ preventScroll: true });
       }

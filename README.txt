@@ -1,48 +1,96 @@
-みんなでお茶会 公式サイト — 続行・引継ぎ
-内容版：V26.12.06.1446
-基準日：2026年12月6日（日本時間）
+みんなでお茶会 公式サイト 続行・引継ぎ
+内容版：V26.12.06.2014
+作業日：2026年12月6日（日本時間）
+対象：みんなでお茶会公式サイト／全22 HTML・95ファイル
 正本：1chigoMilk/TeaPartyDiscordServer / main
 公開URL：https://1chigomilk.github.io/TeaPartyDiscordServer/
-今回の編集基準SHA：93d8a8a0eda2ddf3aa96d1fdceddc6b3091b426c
-今回の作業支援AI：ChatGPT（GPT-6 Astra Pro）。新規画像生成なし。
+前回制作版：V26.12.06.1929
+公開前の照合基準：a9899889714b86e06b21d2d1495c1fa85a8766b4
+上のSHAは今回の公開処理前の基準であり、公開完了後のmainを示す値ではない。
 
 【そのまま続行可能なプロンプト】
-このフォルダにある「みんなでお茶会」公式サイトの作業を引き継いでください。最初にREADME.md、仕様書.txt、作業報告書.txtの現行版を読み、GitHub正本1chigoMilk/TeaPartyDiscordServerのmainと比較してください。基準SHAより新しい変更がある場合は先に内容を確認し、別作業の更新を上書きしないでください。作業報告書の旧版資料は履歴であり、現行仕様や今回の公開完了を示すものではありません。
+このフォルダの「みんなでお茶会」公式サイトの続きを行ってください。最初にREADME.md、仕様書.txt、作業報告書.txtの現行部を読み、後半の旧版履歴と区別してください。現行版はV26.12.06.2014、22 HTML・95ファイルです。既存ファイル名と階層を変えず、省略したコードや代替プレースホルダーを入れないでください。公開先は既存の1chigoMilk/TeaPartyDiscordServerのmainとGitHub Pagesです。次の作業では実際のmainと確定した公開記録を読み、独立した更新を取り込んでから変更を行ってください。古い公開前SHAを最新mainだと思い込んで上書きしないでください。
 
-サイトは原神「星々の幻境」とDiscordを拠点とする招待制コミュニティの紹介です。中心は、仲間とゲームを楽しみ、会話し、創作し、独自AIを育てる日常です。Asiaは原神のプレイ地域です。ゲーム内テキストチャットとDiscordが基本の交流方法で、普段使っていない交流手段、未確認のゲーム名・活動時刻・人数・順位を補わないでください。
+今回の依頼原文：
+「ちるたいむBot公式サイト、お茶会公式サイトともに、テキスト・イラスト両方の細部までしっかり検査しブラッシュアップ、最新版反映を行なって」
+「集合画像も更新して
+センターは運営3名で確定
+すいさんとそまさんは横並びになるように」
 
-ページは既存の6ページです。index.htmlは全体紹介と目的別の入口、features.htmlは活動総覧、kinetic-kick.htmlはキネ活動と戦術研究、discord.htmlは交流方法・聞き専・通話・Bot、rules.htmlは現行規約の全文、join.htmlは参加の流れ・招待条件・FAQ・連絡先です。URLやファイル名を変えず、ページの役割を保ってください。全ページのグローバルナビゲーションを同期し、現在地をaria-current="page"で示してください。ホームリンクの表示名は「ホーム」、活動の詳細ページのパンくずは「ホーム → 過ごし方 → 詳細」で、画面とJSON-LDを一致させてください。
+このフォルダはお茶会側です。Bot公式サイトとBot実装を混同しないでください。今回の最新版反映は依頼範囲に含まれます。公開は本文・画像・参照先・版識別子を揃えた原子的なコミットとして行い、途中状態を配信しないようにします。公開先を新設・移転しません。最終コミットSHAとPagesの配信確認結果は、別途配布する作業報告・反映記録に記載します。
 
-今回の最適化は、既存ページを増やさずに入口と戻り道を整えるものです。ホームの活動別ガイドは集合ビジュアルの直後に置き、ヒーローの「目的から探す」から直接移動できるようにし、過ごし方のゲーム・聞き専などから詳細へ文脈に沿ってリンクします。参加案内の冒頭と手順1からUID・連絡先へ移動できます。規約は各節の外側から目次へ戻れます。既存本文を一律に削減せず、挿絵も規約も保持してください。集合イラストの既存の全幅・全景表示と画像CSSは維持します。画面高に合わせて横幅を狭め、左右に余白が出る方式へ戻さないでください。主要な行き先への到達性は共通メニューと目的別ガイドで改善します。画像の顔や衣装を切り取らないでください。
+対象キャラクターは15名：いちごみるく、あーるぐれい、Ch1llTime、ユニ、饂飩、鈍茶、みかげ、ころさん、リンク、ビス、そま、すいさん、黄緑、壱語兄さん、まっちゃ。Ch1llTimeとすいさんを混同せず、魔女帽子はころさん、茶赤の髪と黒赤の衣装は壱語兄さんです。キャラクターCh1llTimeと製品Ch1llTimeBotも区別してください。まっちゃの資料の「好きなキャラクター」欄にいるナヴィアをまっちゃ本人として扱わないでください。
 
-HTML・CSS・JavaScript本体を直接整理し、同じ処理の上書きパッチを増やさないでください。1100px以下のdetails/summaryメニューは表示可能な高さで内部スクロールし、リンク選択、外側の操作、Escape、フォーカス離脱、デスクトップ幅への変更で閉じます。ページ内アンカーはブラウザー標準のhash・スクロール・履歴を維持し、移動先へフォーカスを渡します。目次に戻る際は必要なdetailsを開きます。ページ内目次と規約目次の現在位置表示を共通処理にまとめ、軽量なイベント処理を維持してください。JavaScriptが使えなくても、通常リンク・ネイティブのdetails・原画像リンクが機能する構造にしてください。
+今回の集合絵は15人。前列左から、すいさん、そま、あーるぐれい、いちごみるく、Ch1llTime、鈍茶、ビス。後列左から、壱語兄さん、饂飩、黄緑、リンク、ころさん、ユニ、みかげ、まっちゃです。中心3人はあーるぐれい・いちごみるく・Ch1llTime、すいさんとそまは隣接。最終原画の人数・配置・ころさんの無点火ろうそく3本・眼鏡の有無は独立した目視でも確認しました。通常、モバイル、JPEG、PNG、拡大用WebPの5ファイルを同期。創作キャラクターの人数を実在会員数と解釈しないでください。
 
-rules.htmlの13個のrule-sectionの本文HTMLとrules.txtは明示された規約改定がない限り変更しないでください。目次やナビゲーションは節の外側に置き、原文を短縮・緩和しないでください。招待にはサーバー主アールグレイと管理人いちごみるくの両方の事前了承が必要です。管理人の原神UIDは881381806、補足のX連絡先はhttps://x.com/1chigoMilkTasteです。まず星々の幻境のロビーで声をかけ、フレンド申請もひと声かけてからという案内を維持します。公開招待リンク、自動送信フォーム、コピーUIを追加しないでください。
+活動画像tea-kinetic-strategyとtea-discord-loungeは通常版・mobile版の双方を修正済み。帽子上部、角、目元などを資料へ合わせています。通常版は1672×941、mobile版は800×450で、HTML寸法とsrcset1672wを同期しています。集合の通常版は1672×941、mobile版は836×471。拡大用original WebPは原画のRGBと一致する可逆版です。
 
-ちるたいむBotの製品名はCh1llTimeBotです。お茶会で共有する知識・資料を手がかりに、疑問の整理、会話、企画、創作、利用案内を支える存在として紹介します。運営上の最終判断は人間の運営者が担います。Bot内部のモデル運用・機密実装・管理コマンド、非公開会話、キャラクター設定資料原本は公開しません。画像生成の機能紹介を復活させず、回答精度や競技実績を保証しないでください。サイト閲覧中のAI呼び出しはなく、今回Bot本体やスラッシュコマンドの変更もありません。
+全15人の背景付き全身絵30枚は前版V26.12.06.1929から変更していません。詳細1024×1536、一覧480×720の2:3。portraitというファイル名でも現在は全景の縮小版です。単色や切り抜き背景へ戻さず、お茶会の書庫・サロン、暖かい室内光と窓の光を保ってください。元のPNG、一覧素材、HTML寸法、CSSの2:3・contain、拡大リンクを一体として維持します。全員を同じ髪・衣装に寄せないでください。
 
-既存の全画像ファイルと参照を保持してください。V26.12.06.1239の活動別画像6種類・各PC/モバイル用WebP、V26.12.05.0958のソロ画像、集合画・運営側3人絵・旧資産は欠落させないでください。集合イラストは全メンバーを描いていないという注記、創作上のイメージである説明、代替文、サイズ選択、遅延読み込み、拡大表示を維持します。今回、新規画像生成は行っていません。
+紹介文、特に欠けているメンバーの新しい人物設定は引き続き保留です。リンク・ビス・まっちゃの性格、関係性、好みなどを推測補完しないでください。今回の追加依頼に基づき、Ch1llTimeの青いネクタイ、ころさんの紫・紺のリボン、すいさんの白衣・目玉の髪飾りという確認済み外見を訂正しました。すいさんは冒頭とmetadataの5箇所も同期しています。その他の既存の人物像を述べる紹介本文は保持。旧版の「既存14人の全紹介・外見欄がバイト一致」「リボン/羽根の用語修正は保留」という状態はこの版には適用しません。
 
-Search Console所有権確認、canonical、OGP/Twitter、JSON-LD、sitemap.xml、favicon、.nojekyll、ちるたいむ公式サイトとキネティックキック関連資料へのリンクを保持してください。画面上のパンくずを変えた場合はJSON-LDも同期し、既存アンカーのリンク切れを作らないでください。Google検索への反映とGitHub Pagesの配信成功は別々に確認します。
+全22ページの7主要導線、15カード、15人の前後移動、canonical/OGP/Twitter/JSON-LDとsitemap22 URLを維持してください。モバイルナビの境界はCSSとJSとも1280px。画像拡大dialogと通常href、JavaScript無効時の基本操作、Escape・フォーカス復帰を保持してください。規約13節とrules.txt、招待条件、UID881381806、X連絡先、Search Console確認、既存95パスを維持します。古い画像は全て不変という方針ではありません。今回の対象画像を正しい新版へ更新したうえで、既存ファイル名を維持しています。
 
-検証では6ページの相対リンク・アンカー・重複ID・ARIA参照・JSON-LD・画像参照を確認します。規約13節とrules.txt、画像のバイト保持を基準SHAと比較してください。PC・スマートフォン幅・横向きの低い画面で横はみ出し、メニュー、フォーカス、ページ内移動、戻る履歴、目次の現在地、画像拡大と復帰を確認します。実機検証とブラウザー内の狭幅検証を区別し、未確認事項を成功扱いしないでください。
+静的検査は両サイト合算29 HTML・1,627ローカル参照・189 fragment・25 srcset候補・75画像・29 JSON-LD・29サイトマップURLなどでエラー0、警告0。お茶会の規約と95パス、15人の対応、既存の人物像の本文も検査済みです。実Chromeの表示検査は29ページ×12幅＋低画面高6件＝354件を完了し、エラー0です。幅は320/390/760/761/800/801/960/961/1280/1281/1440/1920px、基本高さ844px、低画面高768×360px。お茶会267件・Bot87件、延べ1,054画像を読み込み・デコードしました。集合絵/まっちゃの拡大、Escape、フォーカス復帰、前後/一覧移動も確認済み。追加操作では、低画面高のメニュースクロール、Escapeでsummaryへ戻ること、末尾からTabで離脱すると閉じること、幅960→961でのBotメニュー閉鎖とデスクトップナビ表示を確認しました。JavaScript無効のお茶会では390×844のまっちゃページでネイティブメニュー7項目と1024×1536の原画像への移動、BotではFAQ音声項目のネイティブ展開を確認済みです。前版179件は旧版の成功結果です。最終コミットSHAと本番配信確認は別途配布する作業報告・反映記録を参照してください。
 
-ファイル名を変更せず、原階層の49ファイルを保持してください。完全引継ぎZIPには未変更ファイルも実ファイル全文で収録し、省略・プレースホルダーを入れないでください。変更ZIPは今回の基準SHAから変更されたファイルだけを同じ階層で収録します。Git内部、プレビュー専用ファイル、一時的な認証情報、非公開入力は公開ソースへ混入させないでください。既存の4文書は現行説明へ統合し、旧版ログは作業報告書の旧版資料として保存します。今後のバージョンはV(西暦下二桁).(月二桁).(日二桁).(時分四桁)の日本時間で記録してください。
+リンクのほくろ自体は確認できても、本人右目下という指定側は設定画の図とラベルに曖昧さが残ります。細かい刺繍、金具の数、厳密な余白の一致を技術検査で保証しないでください。今回の集合絵は座位を含むため、全員の全身が見えると説明しないでください。実機iOS/Android、Safari/Firefox、外部SNSのカードキャッシュは、別途確認しない限り検証済みとしないでください。
 
-【構造的解決の設計意図と今回の変更履歴】
-V26.12.06.1446：サイトが6ページへ増えた後も4項目に留まっていた共通ナビを6ページへ揃え、ページの役割と現在地を明示。ホームの目的別ガイドを冒頭へ移し、詳細へ進む・総覧へ戻る導線を文脈ごとに接続。参加情報と規約の目次へ短い経路を追加。メニューとアンカー、目次の処理を共通本体へ統合。既存本文・画像・規約・URL・アンカーを保持。README/仕様書は現行仕様へ再編集し、旧版情報は作業報告書へ移管。
-基準版：V26.12.06.1239（コミット93d8a8a0eda2ddf3aa96d1fdceddc6b3091b426c）は活動別挿絵6種類を3ページに追加・更新した版です。以前の作業記録の実施事項を今回の検証結果へ流用しません。
-今回の検証・公開状態は作業報告書.txtの【今回の検証・公開結果】を参照してください。
+共通CSSやJSの該当本体を直接整理し、重複上書き規則やその場限りのガードを増やさないでください。Botの非公開モデル振り分け、内部コード、認証情報、個人情報はこの公開サイトに入れません。制作原画・設定資料・正確なプロンプト・詳細検証記録は別の非公開引継ぎで管理し、公開ソースへ一括投入しないでください。
+
+【構造的な変更意図】
+V1929では、原画・一覧画像・HTML寸法・CSS・拡大リンクを2:3の全景表示へ統合した。V2014では、その15人の個別体系を保ち、集合・活動画像と本文・metadata・srcset・版識別子を同じ現行資料へ揃えた。設定確認のできる訂正と、新しい人物像の創作を分けて扱う。公開は各ファイルをばらばらに更新せず、検証した一式を既存リポジトリへまとめる。
+
+【変更履歴】
+V26.12.06.2014：両公式サイトの精査・最新版反映依頼に基づくお茶会側更新。集合絵を15人へ更新し中央3名・すい/そまの隣接を固定。活動2場面の通常/mobile画像を修正。Ch1llTime/ころ/すいの外見用語とすいの冒頭・metadata、ホーム/参加案内の小さな文面を整備。全HTMLのアセットキャッシュキーを2014へ同期。95パス、15人の全身絵30枚、規約13節を保持。
+V26.12.06.1929：まっちゃ追加。15人を背景付き全身へ統一し30 WebPを配置。一覧2:3全景へ変更。179件の表示検査と操作検証。集合画像は当時14人版を維持。この版の制作時点では公開反映なし。
+V26.12.06.1905：既存14人ソロ絵28 WebPへ置換、本文維持。ブラウザー未検証の候補。
+V26.12.06.1825：一覧と14個別ページを追加し全92ファイル。既存49ファイル保持。
+V26.12.06.1446：公開側の照合基準となった版。既存6ページの導線整理。
 
 【実行方法】
-ビルド不要。フォルダのルートでpython -m http.server 8000を実行し、http://localhost:8000/を開きます。サイトは静的HTML/CSS/JavaScriptで動作し、APIキー・サーバーサイド・データベースは必要ありません。
+ルートで python -m http.server 8000
+http://localhost:8000/characters.html を開く。
+ビルド不要。全95ファイルを同じ階層で配置する。ブラウザー用の一般的な静的HTTPサーバーで動作する。制作原画・参照資料・非公開の統合引継ぎは公開フォルダへ置かない。
 
-【全49ファイルの構成】
+【成果物の扱い】
+変更ZIPは公開前基準からの変更ファイルだけを元階層で収録する。前回の未公開候補との差分だけでは、新規15人ページなどが不足する場合がある。完全引継ぎZIPは未変更ファイルも含む95件すべてを収録する。変更件数は最終ファイルハッシュから算出し、旧版の59件等を流用しない。README.txt、仕様書.txt、作業報告書.txtを含め、実ファイル全文を保持する。
+
+【完全な現行ファイル構成：95件】
 .nojekyll
 README.md
 README.txt
 assets/favicon.png
 assets/favicon.svg
+assets/images/characters/bis-full.webp
+assets/images/characters/bis-portrait.webp
+assets/images/characters/ch1lltime-full.webp
+assets/images/characters/ch1lltime-portrait.webp
+assets/images/characters/doncha-full.webp
+assets/images/characters/doncha-portrait.webp
+assets/images/characters/earlgrey-full.webp
+assets/images/characters/earlgrey-portrait.webp
+assets/images/characters/ichigo-niisan-full.webp
+assets/images/characters/ichigo-niisan-portrait.webp
+assets/images/characters/ichigomilk-full.webp
+assets/images/characters/ichigomilk-portrait.webp
+assets/images/characters/kimidori-full.webp
+assets/images/characters/kimidori-portrait.webp
+assets/images/characters/koro-full.webp
+assets/images/characters/koro-portrait.webp
+assets/images/characters/link-full.webp
+assets/images/characters/link-portrait.webp
+assets/images/characters/maccha-full.webp
+assets/images/characters/maccha-portrait.webp
+assets/images/characters/mikage-full.webp
+assets/images/characters/mikage-portrait.webp
+assets/images/characters/soma-full.webp
+assets/images/characters/soma-portrait.webp
+assets/images/characters/sui-full.webp
+assets/images/characters/sui-portrait.webp
+assets/images/characters/udon-full.webp
+assets/images/characters/udon-portrait.webp
+assets/images/characters/yuni-full.webp
+assets/images/characters/yuni-portrait.webp
 assets/images/chilltime-solo.webp
 assets/images/illustration-prompts.txt
 assets/images/image(20261130-231331).png
@@ -77,6 +125,22 @@ assets/images/tea-story.png
 assets/images/tea-story.webp
 assets/site.css
 assets/site.js
+characters.html
+characters/bis.html
+characters/ch1lltime.html
+characters/doncha.html
+characters/earlgrey.html
+characters/ichigo-niisan.html
+characters/ichigomilk.html
+characters/kimidori.html
+characters/koro.html
+characters/link.html
+characters/maccha.html
+characters/mikage.html
+characters/soma.html
+characters/sui.html
+characters/udon.html
+characters/yuni.html
 discord.html
 features.html
 index.html
@@ -87,13 +151,3 @@ rules.txt
 sitemap.xml
 仕様書.txt
 作業報告書.txt
-
-【主な参照先】
-公開サイト：https://1chigomilk.github.io/TeaPartyDiscordServer/
-正本：https://github.com/1chigoMilk/TeaPartyDiscordServer
-基準コミット：https://github.com/1chigoMilk/TeaPartyDiscordServer/commit/93d8a8a0eda2ddf3aa96d1fdceddc6b3091b426c
-規約原文：rules.txt
-ちるたいむ公式：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
-キネティックキック非公式：https://1chigomilk.github.io/KineticKickSite/
-キネティックシミュレーター：https://doncha6010.github.io/kinetic-kick-sim/
-星々の幻境公式：https://genshin.hoyoverse.com/miliastra_wonderland/
