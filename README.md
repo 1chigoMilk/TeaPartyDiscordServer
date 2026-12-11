@@ -18,9 +18,9 @@
 
 コミュニティの創作文化を紹介するため、15人の創作キャラクターの紹介ページとイラストを掲載しています。創作上の設定であり、実在の参加者の個人情報や在籍者数を示すものではありません。
 
-## ちるたいむBot
+## ちるたいむ
 
-独自のDiscord Botの詳細は、[ちるたいむBot公式サイト](https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/)をご覧ください。
+独自のDiscord Botの詳細は、[ちるたいむ公式サイト](https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/)をご覧ください。
 
 ## サイト構成
 
