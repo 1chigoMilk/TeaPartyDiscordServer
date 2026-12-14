@@ -105,7 +105,8 @@
         label = link.dataset.caption || 'イラスト';
         caption.textContent = label;
         image.alt = link.dataset.imageAlt || label;
-        original.href = link.href;
+        original.href = link.dataset.originalHref || link.href;
+        original.textContent = link.dataset.originalLabel || '別タブで開く';
         image.src = link.href;
         try { dialog.showModal(); } catch {
           image.removeAttribute('src');
