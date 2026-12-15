@@ -1,8 +1,6 @@
 (() => {
   'use strict';
 
-  const mobileQuery = window.matchMedia('(max-width: 1280px)');
-
   function isPrimaryAction(event) {
     return !event.defaultPrevented && event.button === 0 &&
       !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
@@ -72,9 +70,14 @@
         close(true);
       }
     });
-    mobileQuery.addEventListener('change', event => {
+    // Follow the CSS layout, including font-driven changes to the header.
+    let compact = menu.getClientRects().length > 0;
+    function syncNavigation() {
+      const visible = menu.getClientRects().length > 0;
+      if (visible === compact) return;
+      compact = visible;
       const active = document.activeElement;
-      if (event.matches) {
+      if (compact) {
         const desktopNav = document.querySelector('.desktop-nav');
         close();
         if (desktopNav && desktopNav.contains(active)) summary.focus({ preventScroll: true });
@@ -89,24 +92,96 @@
           document.querySelector('.brand');
         if (destination) destination.focus({ preventScroll: true });
       }
-    });
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(syncNavigation).observe(menu);
+    else window.addEventListener('resize', syncNavigation);
   }
 
   function initArtworkDialog(dialog) {
+    if (typeof dialog.showModal !== 'function') return;
     const image = dialog.querySelector('#dialog-image');
     const caption = dialog.querySelector('#art-dialog-caption');
     const original = dialog.querySelector('#dialog-original');
     const close = dialog.querySelector('.dialog-close');
+    // The same viewer is shared by all galleries. Keep normal links usable without JS.
+    const viewport = document.createElement('div');
+    viewport.className = 'art-viewport';
+    viewport.id = 'art-viewport';
+    viewport.setAttribute('role', 'region');
+    viewport.setAttribute('aria-label', 'イラスト表示領域');
+    image.before(viewport);
+    viewport.append(image);
+    image.draggable = false;
+    const zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.className = 'dialog-zoom';
+    zoom.setAttribute('aria-controls', viewport.id);
+    close.before(zoom);
     let opener = null;
     let label = '';
+    let drag = null;
+
+    function fit() {
+      drag = null;
+      viewport.classList.remove('is-zoomed', 'is-dragging');
+      image.style.removeProperty('width');
+      viewport.removeAttribute('tabindex');
+      viewport.scrollTo(0, 0);
+      zoom.textContent = '拡大';
+    }
+
+    function enlarge(x = 0.5, y = 0.5) {
+      if (!image.naturalWidth || !image.naturalHeight) return;
+      const scale = Math.min(image.clientWidth / image.naturalWidth, image.clientHeight / image.naturalHeight);
+      // Show at least the native width on narrow screens, without loading the original.
+      const width = Math.ceil(image.naturalWidth * Math.max(1, 2 * scale));
+      viewport.classList.add('is-zoomed');
+      viewport.tabIndex = 0;
+      image.style.width = width + 'px';
+      zoom.textContent = '全体へ';
+      viewport.scrollTo(x * image.clientWidth - viewport.clientWidth / 2,
+        y * image.clientHeight - viewport.clientHeight / 2);
+      viewport.focus({ preventScroll: true });
+    }
+
+    zoom.addEventListener('click', () => {
+      if (viewport.classList.contains('is-zoomed')) fit();
+      else enlarge();
+    });
+    image.addEventListener('click', event => {
+      if (zoom.disabled || viewport.classList.contains('is-zoomed')) return;
+      const rect = image.getBoundingClientRect();
+      const scale = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
+      const x = (event.clientX - rect.left - rect.width / 2) / (image.naturalWidth * scale) + 0.5;
+      const y = (event.clientY - rect.top - rect.height / 2) / (image.naturalHeight * scale) + 0.5;
+      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) enlarge(x, y);
+    });
+    // Native touch panning, keyboard scrolling, and mouse dragging share the scroll area.
+    image.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !viewport.classList.contains('is-zoomed')) return;
+      drag = { id: event.pointerId, x: event.clientX + viewport.scrollLeft, y: event.clientY + viewport.scrollTop };
+      image.setPointerCapture(event.pointerId);
+      viewport.classList.add('is-dragging');
+    });
+    image.addEventListener('pointermove', event => {
+      if (drag && event.pointerId === drag.id) viewport.scrollTo(drag.x - event.clientX, drag.y - event.clientY);
+    });
+    image.addEventListener('lostpointercapture', () => {
+      drag = null;
+      viewport.classList.remove('is-dragging');
+    });
+
     document.querySelectorAll('[data-lightbox]').forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', event => {
-        if (!isPrimaryAction(event) || typeof dialog.showModal !== 'function' || dialog.open) return;
+        if (!isPrimaryAction(event) || dialog.open) return;
         label = link.dataset.caption || 'イラスト';
         caption.textContent = label;
         image.alt = link.dataset.imageAlt || label;
         original.href = link.dataset.originalHref || link.href;
         original.textContent = link.dataset.originalLabel || '別タブで開く';
+        fit();
+        zoom.disabled = true;
         image.src = link.href;
         try { dialog.showModal(); } catch {
           image.removeAttribute('src');
@@ -115,11 +190,14 @@
         }
         event.preventDefault();
         opener = link;
+        dialog.scrollTop = 0;
         document.body.classList.add('has-open-art');
-        close.focus();
+        close.focus({ preventScroll: true });
       });
     });
+    image.addEventListener('load', () => { zoom.disabled = !image.naturalWidth; });
     image.addEventListener('error', () => {
+      zoom.disabled = true;
       if (dialog.open) caption.textContent = label + ' — 画像を読み込めませんでした。別タブで開くこともできます。';
     });
     close.addEventListener('click', () => dialog.close());
@@ -130,7 +208,9 @@
           event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;
       document.body.classList.remove('has-open-art');
+      fit();
       image.removeAttribute('src');
       original.removeAttribute('href');
       if (opener) opener.focus({ preventScroll: true });
